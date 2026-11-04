@@ -1,5 +1,6 @@
 // 프리뷰(또는 배포) URL 에 요청을 보내 응답을 검사하는 스모크 스크립트
 // 사용법: node scripts/smoke.ts <baseUrl>
+import { setTimeout as sleep } from 'node:timers/promises'
 import {
   type SmokeCheck,
   type SmokePost,
@@ -8,6 +9,7 @@ import {
   extractFontUrls,
   extractMetaUrls,
   extractStylesheets,
+  retryFailures,
   sitemapPosts,
   sitemapUrls,
 } from '../src/shared/tooling/index.ts'
@@ -136,7 +138,7 @@ function originChecks(baseUrl: string): SmokeCheck[] {
   ]
 }
 
-async function main(baseUrl: string) {
+async function runSmoke(baseUrl: string): Promise<string[]> {
   const sitemap = await (await fetch(new URL('/sitemap.xml', baseUrl))).text()
   const posts = sitemapPosts(sitemapUrls(sitemap))
   // 영어판까지 볼 수 있게 번역이 있는 글을 먼저 고른다
@@ -208,6 +210,23 @@ async function main(baseUrl: string) {
   console.log(`폰트 preload ${preloads.length}개 확인`)
   const passed = checks.length - new Set(failures.map((f) => f.split(':')[0])).size
   console.log(`${passed}/${checks.length} 통과`)
+  return failures
+}
+
+// wrangler deploy 가 끝나도 엣지는 한동안 옛 버전과 새 버전을 섞어 낸다. 새 HTML 이 가리키는 새 에셋이 404 로 오기도 한다.
+// 전파가 끝났다고 알려 주는 값이 없어서 운영에서는 전체 검사를 다시 돈다. 끝까지 실패하면 진짜 실패다
+const PRODUCTION_ATTEMPTS = 5
+const RETRY_DELAY_MS = 15_000
+
+async function main(baseUrl: string) {
+  const failures = await retryFailures(() => runSmoke(baseUrl), {
+    attempts: isProduction(baseUrl) ? PRODUCTION_ATTEMPTS : 1,
+    beforeRetry: async (failed) => {
+      for (const failure of failed) console.log(`- ${failure}`)
+      console.log(`${RETRY_DELAY_MS / 1000}초 뒤 전체 검사를 다시 돎`)
+      await sleep(RETRY_DELAY_MS)
+    },
+  })
   if (failures.length > 0) {
     for (const failure of failures) console.error(`- ${failure}`)
     process.exit(1)

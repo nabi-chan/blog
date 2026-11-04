@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { checkResponse, extractFontPreloads, extractFontUrls, extractMetaUrls, extractStylesheets, sitemapPosts } from './smoke'
+import { describe, expect, it, vi } from 'vitest'
+import { checkResponse, extractFontPreloads, extractFontUrls, extractMetaUrls, extractStylesheets, retryFailures, sitemapPosts } from './smoke'
 
 const ok = { status: 200, location: null, body: '' }
 
@@ -110,6 +110,40 @@ describe('checkResponse 의 responseHeaders', () => {
       '/: X-Content-Type-Options 헤더가 "nosniff" 여야 합니다 (실제 없음)',
       '/: Referrer-Policy 헤더가 "no-referrer" 여야 합니다 (실제 origin)',
     ])
+  })
+})
+
+describe('retryFailures', () => {
+  const noWait = () => Promise.resolve()
+
+  it('처음에 통과하면 다시 돌지 않는다', async () => {
+    const run = vi.fn().mockResolvedValue([])
+    const beforeRetry = vi.fn(noWait)
+    await expect(retryFailures(run, { attempts: 5, beforeRetry })).resolves.toEqual([])
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(beforeRetry).not.toHaveBeenCalled()
+  })
+
+  it('전파 중에 실패해도 다음 시도에서 통과하면 통과다', async () => {
+    const run = vi.fn().mockResolvedValueOnce(['CSS /assets/app.css: 404']).mockResolvedValue([])
+    const beforeRetry = vi.fn(noWait)
+    await expect(retryFailures(run, { attempts: 5, beforeRetry })).resolves.toEqual([])
+    expect(run).toHaveBeenCalledTimes(2)
+    expect(beforeRetry).toHaveBeenCalledExactlyOnceWith(['CSS /assets/app.css: 404'])
+  })
+
+  it('끝까지 실패하면 마지막 시도의 실패를 돌려준다', async () => {
+    const run = vi.fn().mockResolvedValueOnce(['첫 실패']).mockResolvedValueOnce(['둘째 실패']).mockResolvedValue(['마지막 실패'])
+    await expect(retryFailures(run, { attempts: 3, beforeRetry: noWait })).resolves.toEqual(['마지막 실패'])
+    expect(run).toHaveBeenCalledTimes(3)
+  })
+
+  it('attempts 가 1 이면 실패해도 다시 돌지 않는다', async () => {
+    const run = vi.fn().mockResolvedValue(['실패'])
+    const beforeRetry = vi.fn(noWait)
+    await expect(retryFailures(run, { attempts: 1, beforeRetry })).resolves.toEqual(['실패'])
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(beforeRetry).not.toHaveBeenCalled()
   })
 })
 

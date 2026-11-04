@@ -97,6 +97,19 @@ export function extractFontUrls(css: string): string[] {
     .filter((url) => url.startsWith('data:font/') || /\.woff2(\?|$)/.test(url))
 }
 
+// 실패가 없어질 때까지 run 을 attempts 번까지 돌리고 마지막 결과를 돌려준다. 빈 배열이면 통과
+export async function retryFailures(
+  run: () => Promise<string[]>,
+  { attempts, beforeRetry }: { attempts: number; beforeRetry: (failures: string[]) => Promise<void> },
+): Promise<string[]> {
+  let failures = await run()
+  for (let attempt = 1; attempt < attempts && failures.length > 0; attempt++) {
+    await beforeRetry(failures)
+    failures = await run()
+  }
+  return failures
+}
+
 export type SmokePost = { slug: string; en: boolean }
 
 // sitemap 주소 중 글 주소만 골라 slug 와 영어판 유무를 돌려준다. 스모크는 이 중 실제 글 하나로 글 페이지를 본다

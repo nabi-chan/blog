@@ -23,5 +23,6 @@ export {
   extractFontUrls,
   extractMetaUrls,
   extractStylesheets,
+  retryFailures,
   sitemapPosts,
 } from './smoke.ts'

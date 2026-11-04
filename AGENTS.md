@@ -150,6 +150,7 @@ pnpm dev                         # http://localhost:3000
 
 - main 에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 배포한다. 수동 실행도 된다.
   - 순서: `pnpm audit:repo --build`(게이트) → 원격 D1 마이그레이션 → `wrangler deploy` → `pnpm smoke https://nabichan.me` → 바뀐 글 IndexNow
+  - `wrangler deploy` 직후에는 엣지가 옛 버전과 새 버전을 섞어 낼 수 있다. 스모크는 운영 주소에서만 전체 검사를 15초 간격으로 5번까지 돌고, 마지막까지 실패하면 실패로 끝난다.
 - 손으로 배포할 때는 `pnpm audit:repo --build && pnpm exec wrangler deploy` 처럼 **`&&` 로만** 잇는다. FAIL 이 있으면 배포하지 않는다.
 - 시크릿은 값을 화면에 내지 않고 넣는다.
 
