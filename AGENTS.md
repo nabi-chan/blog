@@ -187,6 +187,7 @@ pnpm dev                         # http://localhost:3000
   - 이미지는 같은 출처와 `data:` 만 된다. 글에 외부 이미지 주소를 쓰면 `content:check` 가 문제로 잡는다.
   - 스모크와 `audit:repo --live` 가 정적 응답·Worker 응답·404 의 헤더 값을 lib 과 글자까지 비교한다.
 - 정적 에셋 캐시도 같은 파일(`IMMUTABLE_ASSET_CACHE`)에서 정한다. `/assets/*`(이름에 해시가 붙는 JS·CSS·폰트)만 1년 `immutable` 이고, 나머지는 Workers 기본값(`max-age=0, must-revalidate`)이다.
+  - `llms.txt` 류와 글별 `.md` 의 `Content-Type`(charset)과 `Content-Signal` 도 같은 파일(`TEXT_ASSET_HEADERS`)에서 정한다. 정적 파일의 기본 `Content-Type` 에는 charset 이 없어서 한글이 깨진다.
   - 해시 없는 파일을 `public/assets/` 에 두지 않는다. 내용을 바꿔도 방문자 브라우저에서 1년 동안 바뀌지 않는다.
   - 스모크가 CSS·미리 받는 폰트의 `Cache-Control`, 그 폰트가 CSS 의 주소와 같은지, CSS 에 `data:` 폰트가 없는지를 본다.
 

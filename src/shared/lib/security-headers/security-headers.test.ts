@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { IMMUTABLE_ASSET_CACHE, SECURITY_HEADERS, headersFile, withSecurityHeaders } from './security-headers'
+import { IMMUTABLE_ASSET_CACHE, SECURITY_HEADERS, TEXT_ASSET_HEADERS, headersFile, withSecurityHeaders } from './security-headers'
 
 describe('withSecurityHeaders', () => {
   it('Worker 응답에 보안 헤더를 더하고 상태·기존 헤더는 그대로 둔다', async () => {
@@ -40,6 +40,12 @@ describe('headersFile', () => {
   it('public/_headers 는 lib 에서 만든 내용과 같다', () => {
     expect(headersFile().startsWith('/*\n')).toBe(true)
     expect(readFileSync('public/_headers', 'utf8')).toBe(headersFile())
+  })
+
+  it('llms.txt 류와 .md 원문에는 charset 과 Content-Signal 을 단다', () => {
+    expect(Object.keys(TEXT_ASSET_HEADERS)).toEqual(['/llms.txt', '/en/llms.txt', '/llms-full.txt', '/*.md'])
+    expect(headersFile()).toContain('/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n')
+    expect(headersFile()).toContain('/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n')
   })
 
   it('이름에 내용 해시가 붙는 /assets/* 에만 1년 캐시를 단다', () => {

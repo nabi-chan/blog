@@ -5,7 +5,7 @@ type MediaRange = { type: string; q: number }
 const parseAccept = (accept: string): MediaRange[] =>
   accept.split(',').map((part) => {
     const [type = '', ...params] = part.split(';').map((piece) => piece.trim())
-    const q = params.find((param) => param.startsWith('q='))
+    const q = params.find((param) => /^q=/i.test(param))
     return { type: type.toLowerCase(), q: q === undefined ? 1 : Number(q.slice(2)) }
   })
 

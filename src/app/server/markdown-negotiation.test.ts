@@ -14,6 +14,8 @@ describe('prefersMarkdown', () => {
     expect(prefersMarkdown('*/*')).toBe(false)
     expect(prefersMarkdown(null)).toBe(false)
     expect(prefersMarkdown('text/html, text/markdown;q=0.5')).toBe(false)
+    // 파라미터 이름은 대소문자를 가리지 않는다 (RFC 9110)
+    expect(prefersMarkdown('text/html;q=0.9, text/markdown;Q=0.1')).toBe(false)
     expect(prefersMarkdown('text/markdown;q=0')).toBe(false)
     expect(prefersMarkdown('text/*;q=0.9, text/markdown;q=0.5')).toBe(false)
   })

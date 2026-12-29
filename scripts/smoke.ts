@@ -13,7 +13,7 @@ import {
   sitemapPosts,
   sitemapUrls,
 } from '../src/shared/tooling/index.ts'
-import { IMMUTABLE_ASSET_CACHE, SECURITY_HEADERS } from '../src/shared/lib/security-headers/index.ts'
+import { IMMUTABLE_ASSET_CACHE, SECURITY_HEADERS, TEXT_ASSET_HEADERS } from '../src/shared/lib/security-headers/index.ts'
 
 // 글이 있든 없든 늘 맞아야 하는 것
 export const CHECKS: SmokeCheck[] = [
@@ -77,9 +77,10 @@ export const CHECKS: SmokeCheck[] = [
   },
   { path: '/rss.xml', status: 200, contains: ['<rss'] },
   { path: '/en/rss.xml', status: 200, contains: ['<rss'] },
-  { path: '/llms.txt', status: 200 },
-  { path: '/en/llms.txt', status: 200 },
-  { path: '/llms-full.txt', status: 200 },
+  // 정적 텍스트 파일에도 charset 이 있어야 한글이 깨지지 않는다 (public/_headers)
+  { path: '/llms.txt', status: 200, responseHeaders: TEXT_ASSET_HEADERS['/llms.txt'] },
+  { path: '/en/llms.txt', status: 200, responseHeaders: TEXT_ASSET_HEADERS['/en/llms.txt'] },
+  { path: '/llms-full.txt', status: 200, responseHeaders: TEXT_ASSET_HEADERS['/llms-full.txt'] },
   // 보안 헤더는 정적 응답(_headers), Worker 응답, Worker 404 모두 같은 값이어야 한다
   { path: '/', status: 200, responseHeaders: SECURITY_HEADERS },
   { path: '/api/me', status: 200, responseHeaders: SECURITY_HEADERS },
@@ -106,7 +107,7 @@ function postChecks({ slug, en }: SmokePost, production: boolean): SmokeCheck[] 
     { path: '/rss.xml', status: 200, contains: ['content:encoded', `https://nabichan.me/${slug}`] },
     { path: '/llms.txt', status: 200, contains: [`https://nabichan.me/${slug}.md`] },
     { path: '/llms-full.txt', status: 200, contains: [`URL: https://nabichan.me/${slug}`] },
-    { path: `/${slug}.md`, status: 200 },
+    { path: `/${slug}.md`, status: 200, responseHeaders: TEXT_ASSET_HEADERS['/*.md'] },
     { path: `/${slug}`, headers: { accept: 'text/markdown' }, status: 200, notContains: ['<html'], responseHeaders: { 'content-type': 'text/markdown; charset=utf-8' } },
     { path: `/og/ko/${slug}.png`, status: 200 },
   ]
