@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 562" role="img" aria-labelledby="title desc">
+  <title id="title">After the move: six bots with separate roles and the tools they share</title>
+  <desc id="desc">NekoTalk is used to talk to the bots in Orca. Inside Orca are six bots, Iroha, Ichika, Yachiyo, Kaguya, Nina, and Yuuka, and their conversations, memory, skills, and scheduled jobs carry over when the agent doing the work is switched. Outside Orca are NekoCall MCP and the budget MCP. The bots in Orca and Claude Code and Codex opened directly all use NekoCall MCP to look up calls and context, while the budget MCP is used mainly by Yuuka to manage personal finances.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .agent { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .name { font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; }
+      .sub { font-size: 14px; font-weight: 400; fill: #707070; text-anchor: middle; }
+      .grouptitle { font-size: 14px; font-weight: 700; fill: #262626; text-anchor: middle; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+      .cut { fill: none; stroke: #707070; stroke-width: 1.6; stroke-dasharray: 4 5; }
+      .label { font-size: 13px; font-weight: 400; fill: #707070; }
+    </style>
+  </defs>
+
+  <rect width="720" height="562" fill="#ffffff"/>
+
+  <rect class="box" x="250" y="24" width="220" height="60" rx="8"/>
+  <text class="name" x="360" y="51">NekoTalk</text>
+  <text class="sub" x="360" y="72">Chat · Approvals · Questions</text>
+  <path class="edge" d="M360,88 V120" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <g transform="translate(0 100)">
+  <rect class="group" x="40" y="24" width="640" height="278" rx="10"/>
+  <text class="grouptitle" x="360" y="49">Orca</text>
+  <rect class="agent" x="56" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="152" y="91">Iroha</text>
+  <text class="sub" x="152" y="112">Projects · Mac admin</text>
+  <rect class="agent" x="264" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="360" y="91">Ichika</text>
+  <text class="sub" x="360" y="112">Projects</text>
+  <rect class="agent" x="472" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="91">Yachiyo</text>
+  <text class="sub" x="568" y="112">Business research</text>
+  <rect class="agent" x="56" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="152" y="171">Kaguya</text>
+  <text class="sub" x="152" y="192">Sentry errors</text>
+  <rect class="agent" x="264" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="360" y="171">Nina</text>
+  <text class="sub" x="360" y="192">Mac admin</text>
+  <rect class="agent" x="472" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="171">Yuuka</text>
+  <text class="sub" x="568" y="192">Spending advice</text>
+
+  <rect class="tool" x="56" y="222" width="400" height="64" rx="8"/>
+  <text class="name" x="256" y="251">Chats · Memory · Skills · Scheduled jobs</text>
+  <text class="sub" x="256" y="272">Carry over when the agent is switched</text>
+
+  <path class="edge" d="M368,304 V370" marker-end="url(#arrow)"/>
+  <path class="edge" d="M568,209 V370" marker-end="url(#arrow)"/>
+  <text class="label" x="580" y="342">Main user</text>
+  <path class="edge" d="M248,406 H284" marker-end="url(#arrow)"/>
+  <rect class="box" x="40" y="374" width="204" height="64" rx="8"/>
+  <text class="name" x="142" y="403">Claude Code · Codex</text>
+  <text class="sub" x="142" y="424">When opened directly</text>
+  <rect class="tool" x="288" y="374" width="160" height="64" rx="8"/>
+  <text class="name" x="368" y="403">NekoCall MCP</text>
+  <text class="sub" x="368" y="424">Calls and context</text>
+  <rect class="tool" x="472" y="374" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="403">Budget MCP</text>
+  <text class="sub" x="568" y="424">Personal finance</text>
+  </g>
+</svg>

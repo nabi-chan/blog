@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 518" role="img" aria-labelledby="title desc">
+  <title id="title">옮기기 전: Hermes Agent에 묶인 일</title>
+  <desc id="desc">Slack으로 이로하와 대화한다. 이로하와 스킬, 예약 작업, 대화와 기억이 Hermes Agent 안에 있다. 바깥의 직접 만든 프로그램은 통화와 메일을 이로하에게만 넘긴다. Claude Code와 Codex는 이 일들과 이어져 있지 않아, 같은 일을 시키려면 스킬과 연결을 따로 옮겨야 한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .agent { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .name { font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; }
+      .sub { font-size: 14px; font-weight: 400; fill: #707070; text-anchor: middle; }
+      .grouptitle { font-size: 14px; font-weight: 700; fill: #262626; text-anchor: middle; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+      .cut { fill: none; stroke: #707070; stroke-width: 1.6; stroke-dasharray: 4 5; }
+      .label { font-size: 13px; font-weight: 400; fill: #707070; }
+    </style>
+  </defs>
+
+  <rect width="720" height="518" fill="#ffffff"/>
+
+  <!-- Slack -->
+  <rect class="box" x="250" y="24" width="220" height="60" rx="8"/>
+  <text class="name" x="360" y="51">Slack</text>
+  <text class="sub" x="360" y="72">대화 · 승인 · 알림</text>
+  <path class="edge" d="M360,88 V120" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- Hermes Agent 안 -->
+  <rect class="group" x="40" y="124" width="640" height="252" rx="10"/>
+  <text class="grouptitle" x="360" y="149">Hermes Agent</text>
+  <rect class="agent" x="250" y="164" width="220" height="64" rx="8"/>
+  <text class="name" x="360" y="193">이로하</text>
+  <text class="sub" x="360" y="214">비서 하나가 모두 담당</text>
+  <path class="edge" d="M360,230 V288" marker-end="url(#arrow)"/>
+  <path class="edge" d="M152,260 H568"/>
+  <path class="edge" d="M152,260 V288" marker-end="url(#arrow)"/>
+  <path class="edge" d="M568,260 V288" marker-end="url(#arrow)"/>
+  <rect class="tool" x="56" y="292" width="192" height="64" rx="8"/>
+  <text class="name" x="152" y="321">스킬</text>
+  <text class="sub" x="152" y="342">일하는 방법</text>
+  <rect class="tool" x="264" y="292" width="192" height="64" rx="8"/>
+  <text class="name" x="360" y="321">예약 작업</text>
+  <text class="sub" x="360" y="342">정해진 시각에 실행</text>
+  <rect class="tool" x="472" y="292" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="321">대화와 기억</text>
+  <text class="sub" x="568" y="342">이로하와 쌓은 기록</text>
+
+  <!-- 바깥의 직접 만든 프로그램 -->
+  <path class="edge" d="M180,426 V380" marker-end="url(#arrow)"/>
+  <text class="label" x="192" y="408">이로하에게만 전달</text>
+  <rect class="tool" x="56" y="430" width="248" height="64" rx="8"/>
+  <text class="name" x="180" y="459">직접 만든 프로그램</text>
+  <text class="sub" x="180" y="480">통화 · 메일</text>
+
+  <!-- 바깥의 다른 에이전트 -->
+  <path class="cut" d="M520,378 V428"/>
+  <text class="label" x="532" y="408">이어지지 않음</text>
+  <rect class="box" x="376" y="430" width="288" height="64" rx="8"/>
+  <text class="name" x="520" y="459">Claude Code · Codex</text>
+  <text class="sub" x="520" y="480">스킬과 연결을 따로 옮겨야 함</text>
+</svg>

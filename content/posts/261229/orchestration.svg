@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" role="img" aria-labelledby="title desc">
+  <title id="title">이로하와 Claude Code 세션이 주고받은 순서</title>
+  <desc id="desc">은솔이 이로하에게 세션에 물어보고 해결하라고 한다. 이로하가 세션에 지워도 되는지와 원본이 있는지 묻고, 세션은 영상은 원본이 있지만 빌드 파일은 확인되지 않는다고 답한다. 이로하는 영상 9개를 먼저 지우고, 빌드 파일 26개는 은솔에게 물어 승인을 받은 뒤 지우고 이유를 기록한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .agent { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .name { font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; }
+      .sub { font-size: 14px; font-weight: 400; fill: #707070; text-anchor: middle; }
+      .grouptitle { font-size: 14px; font-weight: 700; fill: #262626; text-anchor: middle; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+      .cut { fill: none; stroke: #707070; stroke-width: 1.6; stroke-dasharray: 4 5; }
+      .label { font-size: 13px; font-weight: 400; fill: #707070; }
+    </style>
+  </defs>
+
+  <rect width="720" height="580" fill="#ffffff"/>
+
+  <!-- 참여자 -->
+  <path class="group" d="M120,88 V562"/>
+  <rect class="box" x="28" y="24" width="184" height="64" rx="8"/>
+  <text class="name" x="120" y="53">은솔</text>
+  <text class="sub" x="120" y="74">정하는 사람</text>
+  <path class="group" d="M360,88 V562"/>
+  <rect class="agent" x="268" y="24" width="184" height="64" rx="8"/>
+  <text class="name" x="360" y="53">이로하</text>
+  <text class="sub" x="360" y="74">정리를 맡은 봇</text>
+  <path class="group" d="M600,88 V562"/>
+  <rect class="box" x="508" y="24" width="184" height="64" rx="8"/>
+  <text class="name" x="600" y="53">Claude Code 세션</text>
+  <text class="sub" x="600" y="74">프로젝트를 맡은 세션</text>
+
+  <!-- 오간 순서 -->
+  <path class="edge" d="M126,136 H354" marker-end="url(#arrow)"/>
+  <text class="label" x="240" y="126" text-anchor="middle">세션에 물어보고 해결 요청</text>
+  <path class="edge" d="M366,192 H594" marker-end="url(#arrow)"/>
+  <text class="label" x="480" y="182" text-anchor="middle">지워도 되는지, 원본이 있는지</text>
+  <path class="edge" d="M594,248 H366" marker-end="url(#arrow)"/>
+  <text class="label" x="480" y="238" text-anchor="middle">영상은 있음, 빌드는 확인 안 됨</text>
+  <rect class="tool" x="268" y="274" width="184" height="44" rx="8"/>
+  <text class="grouptitle" x="360" y="301">영상 9개 먼저 삭제</text>
+  <path class="edge" d="M354,366 H126" marker-end="url(#arrow)"/>
+  <text class="label" x="240" y="356" text-anchor="middle">빌드 26개도 지울지 질문</text>
+  <path class="edge" d="M126,422 H354" marker-end="url(#arrow)"/>
+  <text class="label" x="240" y="412" text-anchor="middle">삭제 승인</text>
+  <rect class="tool" x="268" y="448" width="184" height="44" rx="8"/>
+  <text class="grouptitle" x="360" y="475">빌드 삭제</text>
+  <rect class="tool" x="268" y="510" width="184" height="44" rx="8"/>
+  <text class="grouptitle" x="360" y="537">지운 이유 기록</text>
+</svg>

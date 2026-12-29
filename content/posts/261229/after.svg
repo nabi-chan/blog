@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 562" role="img" aria-labelledby="title desc">
+  <title id="title">옮긴 뒤: 역할을 나눈 봇 여섯과 함께 쓰는 도구</title>
+  <desc id="desc">NekoTalk으로 Orca의 봇과 대화한다. Orca 안에 이로하, 이치카, 야치요, 카구야, 니나, 유우카 여섯 봇이 있고, 대화와 기억, 스킬, 예약 작업은 일하는 에이전트를 바꿔도 이어진다. Orca 밖에는 NekoCall MCP와 가계부 MCP가 있다. NekoCall MCP는 Orca의 봇과 직접 연 Claude Code, Codex가 함께 통화와 맥락을 찾는 데 쓰고, 가계부 MCP는 유우카가 개인 재무를 관리하는 데 주로 쓴다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .agent { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .name { font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; }
+      .sub { font-size: 14px; font-weight: 400; fill: #707070; text-anchor: middle; }
+      .grouptitle { font-size: 14px; font-weight: 700; fill: #262626; text-anchor: middle; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+      .cut { fill: none; stroke: #707070; stroke-width: 1.6; stroke-dasharray: 4 5; }
+      .label { font-size: 13px; font-weight: 400; fill: #707070; }
+    </style>
+  </defs>
+
+  <rect width="720" height="562" fill="#ffffff"/>
+
+  <!-- 대화하는 앱 -->
+  <rect class="box" x="250" y="24" width="220" height="60" rx="8"/>
+  <text class="name" x="360" y="51">NekoTalk</text>
+  <text class="sub" x="360" y="72">대화 · 승인과 질문</text>
+  <path class="edge" d="M360,88 V120" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <g transform="translate(0 100)">
+  <!-- Orca 안의 봇 -->
+  <rect class="group" x="40" y="24" width="640" height="278" rx="10"/>
+  <text class="grouptitle" x="360" y="49">Orca</text>
+  <rect class="agent" x="56" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="152" y="91">이로하</text>
+  <text class="sub" x="152" y="112">프로젝트 · Mac 관리</text>
+  <rect class="agent" x="264" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="360" y="91">이치카</text>
+  <text class="sub" x="360" y="112">프로젝트</text>
+  <rect class="agent" x="472" y="62" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="91">야치요</text>
+  <text class="sub" x="568" y="112">사업 리서치</text>
+  <rect class="agent" x="56" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="152" y="171">카구야</text>
+  <text class="sub" x="152" y="192">Sentry 오류</text>
+  <rect class="agent" x="264" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="360" y="171">니나</text>
+  <text class="sub" x="360" y="192">Mac 관리</text>
+  <rect class="agent" x="472" y="142" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="171">유우카</text>
+  <text class="sub" x="568" y="192">소비 조언</text>
+
+  <!-- 봇에 모이는 것 -->
+  <rect class="tool" x="56" y="222" width="400" height="64" rx="8"/>
+  <text class="name" x="256" y="251">대화 · 기억 · 스킬 · 예약 작업</text>
+  <text class="sub" x="256" y="272">에이전트를 바꿔도 이어짐</text>
+
+  <!-- Orca 밖의 도구 -->
+  <path class="edge" d="M368,304 V370" marker-end="url(#arrow)"/>
+  <path class="edge" d="M568,209 V370" marker-end="url(#arrow)"/>
+  <text class="label" x="580" y="342">주로 사용</text>
+  <path class="edge" d="M248,406 H284" marker-end="url(#arrow)"/>
+  <rect class="box" x="40" y="374" width="204" height="64" rx="8"/>
+  <text class="name" x="142" y="403">Claude Code · Codex</text>
+  <text class="sub" x="142" y="424">직접 열어 쓸 때</text>
+  <rect class="tool" x="288" y="374" width="160" height="64" rx="8"/>
+  <text class="name" x="368" y="403">NekoCall MCP</text>
+  <text class="sub" x="368" y="424">통화와 맥락</text>
+  <rect class="tool" x="472" y="374" width="192" height="64" rx="8"/>
+  <text class="name" x="568" y="403">가계부 MCP</text>
+  <text class="sub" x="568" y="424">개인 재무 관리</text>
+  </g>
+</svg>
