@@ -4,7 +4,7 @@ seoTitle: "Hermes Agent Alternative: Why I'm Moving My AI Assistant to Orca Bots
 description: "Why I moved my Hermes Agent AI assistant to Orca bots: what frustrated me, what got better after the move, and what still worries me."
 keywords: ["Hermes Agent alternative", "Hermes Agent limitations", "Orca bots", "Orca AI agent", "AI agent orchestration", "personal AI assistant", "Slack AI assistant", "MCP", "Claude Code bot"]
 sourceHash: "628d139878df0861175a59bb1aaeb0e86225c378e39f1adfbbcee4bb806c98fc"
-translationStatus: machine
+translationStatus: reviewed
 ---
 
 ## What Is Hermes Agent?

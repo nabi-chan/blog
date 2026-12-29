@@ -4,7 +4,7 @@ seoTitle: "Local Speech-to-Text for Korean Phone Calls: Whisper vs Qwen3-ASR, py
 description: "Can local STT on a Mac Studio replace CLOVA Speech for Korean calls? Whisper vs Qwen3-ASR, judged by the to-dos, promises, and names my AI assistant extracts."
 keywords: ["local speech to text", "Korean speech recognition", "Whisper Korean accuracy", "Qwen3-ASR Korean", "WhisperKit vs Whisper", "pyannote speaker diarization", "CLOVA Speech alternative", "phone call transcription", "Whisper initial_prompt", "Qwen3-ASR vs Whisper"]
 sourceHash: "be0744c1fdfc2e626827484431025e7c5e0ea2bda18917f130139101531e6c87"
-translationStatus: machine
+translationStatus: reviewed
 ---
 
 ## What Is Local STT?

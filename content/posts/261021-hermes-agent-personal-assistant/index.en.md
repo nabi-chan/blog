@@ -4,7 +4,7 @@ seoTitle: "Hermes Agent: Build a Personal AI Assistant That Remembers Calls, Ema
 description: "How Iroha, an AI assistant built on Hermes Agent, remembers my calls and emails, answers questions in Slack, and keeps my to-do list. A real-world setup."
 keywords: ["Hermes Agent", "Hermes Agent tutorial", "personal AI assistant", "AI agent", "MCP", "Slack AI assistant", "workflow automation", "Nous Research"]
 sourceHash: "948dadb3a6ea9569327c503a6327884e508763e51a3b36157f1c2d6ce661f490"
-translationStatus: machine
+translationStatus: reviewed
 ---
 
 ## What Is Hermes Agent?

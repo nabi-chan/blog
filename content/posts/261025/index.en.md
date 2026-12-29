@@ -4,7 +4,7 @@ seoTitle: "macOS High Performance Screen Sharing Protocol: VNC, SRTP, and HEVC 4
 description: "How is macOS High Performance screen sharing different from regular VNC? A walk through its authentication, encryption, video transport, and loss recovery."
 keywords: ["macOS High Performance screen sharing", "High Performance screen sharing protocol", "macOS Screen Sharing protocol", "Apple VNC protocol", "RFB protocol", "SRTP video streaming", "HEVC 4:4:4", "macOS screen sharing vs VNC"]
 sourceHash: "0913159190adb785f72825a1d35da34bfd3f953ca8ad4f0e48388a77094dd467"
-translationStatus: machine
+translationStatus: reviewed
 ---
 
 ## What Is macOS High Performance Screen Sharing?
