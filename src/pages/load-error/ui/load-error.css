@@ -1,0 +1,17 @@
+/* 데이터를 받지 못한 화면 */
+.load-error p {
+  margin: 1.5rem 0 2rem;
+  color: var(--muted);
+}
+
+/* 404 화면의 "처음으로" 링크처럼 보이게 한다 */
+.load-error button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

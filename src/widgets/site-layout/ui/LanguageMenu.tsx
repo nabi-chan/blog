@@ -1,4 +1,4 @@
-import { useMatch, useRouterState } from '@tanstack/react-router'
+import { useHydrated, useMatch, useRouterState } from '@tanstack/react-router'
 import { useEffect, useId, useRef, useState } from 'react'
 import { getLocale, locales, localizeHref, m } from '~/shared/i18n'
 import { LANGUAGE_NAMES, languageOptions } from '~/shared/lib/language-options'
@@ -12,13 +12,15 @@ export function LanguageMenu() {
   const root = useRef<HTMLDivElement>(null)
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const search = useRouterState({ select: (state) => state.location.searchStr })
+  // 프리렌더한 HTML 에는 쿼리가 없고, React 는 hydration 때 속성 차이를 고치지 않는다. 첫 렌더는 쿼리 없이 그리고 그 뒤에 붙인다
+  const hydrated = useHydrated()
   // 글 화면은 번역본이 있는 언어만 링크로 낸다
   const post = useMatch({ from: '/$slug', shouldThrow: false })
   const options = languageOptions({
     locales,
     current: locale,
     available: post?.loaderData?.available ?? locales,
-    hrefFor: (target) => `${localizeHref(pathname, { locale: target })}${search}`,
+    hrefFor: (target) => `${localizeHref(pathname, { locale: target })}${hydrated ? search : ''}`,
   })
 
   // 바깥을 누르거나 Esc 를 누르면 닫는다

@@ -1,6 +1,5 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "site_name": "eunsol",
   "nav_posts": "Posts",
   "lobby_recent_posts": "Recent posts",
   "lobby_view_all": "View all posts",
@@ -12,6 +11,9 @@
   "not_found_title": "Page not found",
   "not_found_description": "The page may have moved or never existed.",
   "not_found_back_home": "Go home",
+  "load_error_title": "Couldn't load this page",
+  "load_error_description": "Check your connection, or try again in a moment.",
+  "load_error_retry": "Try again",
   "posts_category_filter": "Filter by category",
   "view_post_label": "Views",
   "comments_title": "Comments",

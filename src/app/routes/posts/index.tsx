@@ -20,6 +20,8 @@ export const Route = createFileRoute('/posts/')({
       locale,
       path: '/posts',
       title: `${m.posts_title()} | ${site.name}`,
+      // 목록의 OG 이미지는 홈과 같은 사이트 카드다
+      imageAlt: m.site_title(),
       description: m.site_description(),
       type: 'website',
       image: absoluteUrl(`/og/${locale}/site.png`),

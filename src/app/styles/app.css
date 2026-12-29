@@ -10,6 +10,7 @@
 @import "../../entities/post/ui/post-list.css";
 @import "../../pages/posts/ui/posts.css";
 @import "../../pages/not-found/ui/not-found.css";
+@import "../../pages/load-error/ui/load-error.css";
 @import "../../features/view-count/ui/view-count.css";
 @import "../../pages/post/ui/post.css";
 @import "../../entities/post/ui/prose.css";
