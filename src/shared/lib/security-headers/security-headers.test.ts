@@ -44,8 +44,8 @@ describe('headersFile', () => {
 
   it('llms.txt 류와 .md 원문에는 charset 과 Content-Signal 을 단다', () => {
     expect(Object.keys(TEXT_ASSET_HEADERS)).toEqual(['/llms.txt', '/en/llms.txt', '/llms-full.txt', '/*.md'])
-    expect(headersFile()).toContain('/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n')
-    expect(headersFile()).toContain('/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n')
+    expect(headersFile()).toContain('/llms.txt\n  Content-Type: text/plain; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=yes\n')
+    expect(headersFile()).toContain('/*.md\n  Content-Type: text/markdown; charset=utf-8\n  Content-Signal: search=yes, ai-input=yes, ai-train=yes\n')
   })
 
   it('이름에 내용 해시가 붙는 /assets/* 에만 1년 캐시를 단다', () => {

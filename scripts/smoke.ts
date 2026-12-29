@@ -50,7 +50,7 @@ export const CHECKS: SmokeCheck[] = [
   {
     path: '/robots.txt',
     status: 200,
-    contains: ['Disallow: /api/', 'User-agent: ClaudeBot', 'Content-Signal: search=yes, ai-input=yes, ai-train=no', 'Sitemap: https://nabichan.me/sitemap.xml'],
+    contains: ['Disallow: /api/', 'User-agent: ClaudeBot', 'Content-Signal: search=yes, ai-input=yes, ai-train=yes', 'Sitemap: https://nabichan.me/sitemap.xml'],
   },
   // Accept 로 Markdown 을 고르면 홈은 llms.txt 를 준다. 브라우저 Accept 는 그대로 HTML 이다
   {
@@ -59,7 +59,7 @@ export const CHECKS: SmokeCheck[] = [
     status: 200,
     contains: ['# eunsol'],
     notContains: ['<html'],
-    responseHeaders: { 'content-type': 'text/markdown; charset=utf-8', 'content-signal': 'search=yes, ai-input=yes, ai-train=no' },
+    responseHeaders: { 'content-type': 'text/markdown; charset=utf-8', 'content-signal': 'search=yes, ai-input=yes, ai-train=yes' },
   },
   { path: '/en', headers: { accept: 'text/markdown' }, status: 200, responseHeaders: { 'content-type': 'text/markdown; charset=utf-8' } },
   { path: '/', headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }, status: 200, contains: ['<html'] },
