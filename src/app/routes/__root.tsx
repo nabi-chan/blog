@@ -22,6 +22,9 @@ export const Route = createRootRoute({
       // ?url 로 받아 fonts.css 와 같은 해시 붙은 주소를 쓴다
       { rel: 'preload', as: 'font', type: 'font/woff2', href: latinFont, crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
+      // 파비콘은 언어와 상관없이 같은 파일이라 localizeHref 를 쓰지 않는다
+      { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'alternate', type: 'application/rss+xml', title: site.name, href: localizeHref('/rss.xml') },
     ],
   }),

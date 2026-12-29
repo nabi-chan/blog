@@ -137,6 +137,15 @@ pnpm dev                         # http://localhost:3000
 - 폰트 조각은 `src/app/styles/fonts/` 에 두고 `fonts.css` 가 상대 경로로 가리킨다. Vite 가 이름에 해시를 붙여 `/assets` 로 낸다. `scripts/fonts/build_suit.py` 가 만들고, 라틴 조각(123번)은 `__root.tsx` 가 `?url` 로 미리 받는다.
   - woff2 는 작아도 `data:` 로 인라인하지 않는다(`vite.config.ts` 의 `assetsInlineLimit`). CSP 의 `font-src 'self'` 가 `data:` 폰트를 막는다.
 
+### 파비콘 (`public/favicon.ico`, `public/apple-touch-icon.png`)
+
+- 파비콘에는 토스팀에서 제공한 토스페이스(Tossface)가 쓰였다. 🦋(U+1F98B) 하나를 `#EFEFEF` 스쿼클(superellipse, n=5) 가운데에 두었다(512 캔버스에서 글리프 상자 400px). 이용 조건은 [토스페이스 저작권 안내](https://toss.im/tossface/copyright)를 따른다.
+- 저작권 안내는 토스페이스를 변형·각색한 2차적저작물과 소스코드로 바꿔 공중에 게재하는 행위를 금지한다. 그래서 이모지는 원본의 모양과 색을 그대로 두고 위치와 크기만 정한다.
+- 저장소가 공개되어 있으므로 래스터(ICO·PNG)만 커밋한다. SVG 파비콘과 토스페이스 원본 SVG 는 넣지 않는다.
+- `favicon.ico` 는 16·32·48px PNG 를 담고 모서리가 투명하다. `apple-touch-icon.png`(180px)는 iOS 가 자체 마스크를 씌우므로 모서리까지 배경색으로 채운다.
+- 해시가 없는 파일이므로 `public/assets/` 가 아니라 `public/` 루트에 둔다(아래 "배포"의 캐시 규칙).
+- `__root.tsx` 의 링크는 루트 절대 경로로 둔다. `/en` 에서도 같은 파일을 쓴다.
+
 ## 예산
 
 `src/shared/tooling/audit.ts` 의 `BUDGETS` 와 이 표를 같이 고친다.
