@@ -9,15 +9,13 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: read # 마지막으로 성공한 배포를 찾는다 (IndexNow 단계)
 jobs:
   deploy:
     # 수동 실행도 main 일 때만 운영에 배포한다
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      # push 직전 커밋(IndexNow 용). 수동 실행이면 비어 있고, 새 브랜치면 0 이 40개다
-      BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,8 +42,11 @@ jobs:
       - name: 배포 스모크
         run: pnpm smoke https://nabichan.me
       - name: 바뀐 글 IndexNow
-        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # 새 브랜치거나 force-push 로 이전 커밋을 받지 못했으면 건너뛴다
-          if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then echo "이전 커밋을 찾지 못해 건너뜀"; exit 0; fi
-          pnpm indexnow --submit --base "$BEFORE" --head "$GITHUB_SHA"
+          # push 직전 커밋과 비교하면, 앞 배포가 이 단계 전에 실패했을 때 그 글이 영영 빠진다. 끝까지 성공한 마지막 배포와 비교한다
+          BASE=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""')
+          # 성공한 배포가 없거나 force-push 로 그 커밋이 사라졌으면 건너뛴다
+          if [[ -z "$BASE" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then echo "비교할 배포를 찾지 못해 건너뜀"; exit 0; fi
+          pnpm indexnow --submit --base "$BASE" --head "$GITHUB_SHA"
