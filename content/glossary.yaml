@@ -23,10 +23,10 @@ terms:
   - key: transcription
     ko:
       name: 전사
-      definition: 녹음된 말을 글로 옮기는 일입니다. 여기서는 음성 인식 서비스가 자동으로 합니다.
+      definition: 녹음된 말을 글로 옮기는 일입니다. 여기서는 음성 인식 모델이 자동으로 합니다.
     en:
       name: Transcription
-      definition: Turning recorded speech into text. Here a speech recognition API does it automatically.
+      definition: Turning recorded speech into text. Here a speech recognition model does it automatically.
   - key: prompt-injection
     ko:
       name: 프롬프트 인젝션

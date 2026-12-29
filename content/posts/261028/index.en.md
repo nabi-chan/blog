@@ -3,7 +3,7 @@ title: "Can Call Transcription Move to Local STT?"
 seoTitle: "Local Speech-to-Text for Korean Phone Calls: Whisper vs Qwen3-ASR, pyannote, CLOVA Speech"
 description: "Can local STT on a Mac Studio replace CLOVA Speech for Korean calls? Whisper vs Qwen3-ASR, judged by the to-dos, promises, and names my AI assistant extracts."
 keywords: ["local speech to text", "Korean speech recognition", "Whisper Korean accuracy", "Qwen3-ASR Korean", "WhisperKit vs Whisper", "pyannote speaker diarization", "CLOVA Speech alternative", "phone call transcription", "Whisper initial_prompt", "Qwen3-ASR vs Whisper"]
-sourceHash: "b50de6a0881cff5784cb696d80b760fa91997f7c49a5ddf9858e6e44d530e9b4"
+sourceHash: "be0744c1fdfc2e626827484431025e7c5e0ea2bda18917f130139101531e6c87"
 translationStatus: machine
 ---
 
@@ -55,7 +55,7 @@ Even with the same transcript, the language model (LLM) Iroha uses gives slightl
 
 For the names of people and companies, I built a separate answer key and scored against it.
 
-1. I ran extraction three times on the CLOVA Speech transcripts and took the people and companies picked by at least two of the three runs as the answer key. In this post I call this answer key the "CLOVA Speech consensus."
+1. I ran extraction three times on the CLOVA Speech transcripts and used the people and companies that two runs both picked as the answer key. In this post I call this answer key the "CLOVA Speech consensus."
 2. For names where the local setup with all fixes applied (in this post, the "final local setup") and the CLOVA Speech side disagreed, I cut a few seconds around where the name came up and transcribed them again without hints using three engine families (Qwen3-ASR, Whisper, and Cohere Transcribe). If two or more wrote the name with the same spelling, I treated it as actually said (the vote).
 3. Names the vote could not settle, I decided by listening myself.
 
@@ -93,7 +93,7 @@ Twenty-five calls is a small sample. The thresholds and rules that come later we
 The test only read production records and ran separately from production. For the context records, I used a copy with the traces left by the tested calls removed.
 
 - **Machine**: Mac Studio (Apple M1 Max, 64GB memory), macOS 27.0.1
-- **Speech recognition server**: [oMLX](https://github.com/jundot/omlx) 0.7.2 (bundled [mlx-audio](https://github.com/Blaizzy/mlx-audio) 0.4.3)
+- **Speech recognition server**: [oMLX](https://github.com/jundot/omlx) 0.7.2 (bundled [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) 0.4.3)
 - **Speaker diarization**: pyannote.audio 4.0.7, speaker-diarization-community-1
 - **Extraction**: Hermes Agent v0.22.2, with the same Codex as production
 
@@ -178,7 +178,7 @@ Based on the transcription results, I chose Qwen3-ASR as the engine.
 
 The extraction comparisons up to that point used a single CLOVA Speech extraction as the answer key, so the gap from Whisper turbo was within the rerun's wobble. I put the extraction gap between engines in the candidate chart later on.
 
-WhisperKit had the advantage of running on the Neural Engine and not competing for the GPU, but its name hits were about the same as Whisper turbo's. Qwen3-ASR, on the other hand, has no per-word timestamps, so it needs an alignment model and 4-minute chunking on top, and the alignment model uses another 3.7GB of memory.
+WhisperKit had the advantage of running on the Neural Engine and not competing for the GPU, but its name hits were about the same as Whisper turbo's. Qwen3-ASR, on the other hand, has no per-word timestamps, so it needs an alignment model, introduced below, and 4-minute chunking on top, and the alignment model uses another 3.7GB of memory.
 
 Linking names also needed stronger candidate rules regardless of engine. Below, I also write up small-speaker merging, which I built during the Whisper tests, and the attempts I tried and dropped.
 
@@ -368,7 +368,7 @@ I also learned something about the testing method.
 - [repo] [openai/whisper](https://github.com/openai/whisper)
 - [article] [Whisper large-v3-turbo release](https://github.com/openai/whisper/discussions/2363)
 - [repo] [oMLX](https://github.com/jundot/omlx)
-- [repo] [mlx-audio](https://github.com/Blaizzy/mlx-audio)
+- [repo] [mlx-audio](https://github.com/Neywa-Labs/mlx-audio)
 - [docs] [CLOVA Speech API](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech)
 - [article] [STT model performance compared: a 35-minute Korean meeting recording, 7 models tested (in Korean)](https://blog.dongjun.win/posts/korean-stt-7-model-comparison/)
 - [article] [Analysis of Korean YouTube STT (ASR) models and runtimes, 2026 (in Korean)](https://wikidocs.net/343561)

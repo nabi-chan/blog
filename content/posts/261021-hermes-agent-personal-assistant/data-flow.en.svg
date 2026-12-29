@@ -47,7 +47,8 @@
   <path class="edge" d="M120,600 H600"/>
   <circle cx="120" cy="600" r="3.5" fill="#262626"/>
   <circle cx="600" cy="600" r="3.5" fill="#262626"/>
-  <text class="label" x="360" y="585" text-anchor="middle">Both: to-dos to Structured · messages to Slack</text>
+  <text class="label" x="348" y="589" text-anchor="end">Both: to-dos to Structured</text>
+  <text class="label" x="372" y="589">Messages to Slack</text>
   <text class="label" x="588" y="618" text-anchor="end">Important mail right away,</text>
   <text class="label" x="588" y="634" text-anchor="end">the rest on the hour</text>
 

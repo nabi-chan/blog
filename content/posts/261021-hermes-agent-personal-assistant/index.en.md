@@ -3,8 +3,8 @@ title: "Hermes Agent: Building a Personal AI Assistant"
 seoTitle: "Hermes Agent: Build a Personal AI Assistant That Remembers Calls, Email, and To-Dos"
 description: "How Iroha, an AI assistant built on Hermes Agent, remembers my calls and emails, answers questions in Slack, and keeps my to-do list. A real-world setup."
 keywords: ["Hermes Agent", "Hermes Agent tutorial", "personal AI assistant", "AI agent", "MCP", "Slack AI assistant", "workflow automation", "Nous Research"]
-sourceHash: "8c4f2c0b5ddda55d5d55615a4cebf53f4575ed0966eb795df2bda4160fc074e9"
-translationStatus: reviewed
+sourceHash: "948dadb3a6ea9569327c503a6327884e508763e51a3b36157f1c2d6ce661f490"
+translationStatus: machine
 ---
 
 ## What Is Hermes Agent?
@@ -95,7 +95,7 @@ Samsung phones sold in Korea record calls automatically and save them as files. 
 An Android upload app I built uploads the recording files to Google Drive. From there, call-ingest, which I built before Iroha existed, takes over.
 
 1. It checks Drive for new recordings.
-2. It downloads the recording and :term[transcribes]{key="transcription"} it with [CLOVA Speech](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech) from Naver Cloud. I chose it for its recognition accuracy on Korean speech and its speaker separation.
+2. It downloads the recording and :term[transcribes]{key="transcription"} it with [CLOVA Speech](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech) from Naver Cloud. I chose it for its recognition accuracy on Korean speech and its speaker diarization.
 3. It saves the recording and the transcript to a database on the Mac.
 4. It wakes Iroha and has her read the transcript.
 
@@ -182,7 +182,7 @@ The to-do digest that arrives three times a day is not something Iroha composes 
 
 For the model, I subscribe to ChatGPT Pro. It costs $150 a month, and Iroha connects to the model through Codex.
 
-Transcription cost scales with call volume. CLOVA Speech charges 28 KRW per minute for speech recognition and speaker separation combined. In September 2026, when I transcribed the backlog of past calls all at once, the bill came to about 470,000 KRW; in a normal month like October, it was about 90,000 KRW through the 21st.
+Transcription cost scales with call volume. CLOVA Speech charges 28 KRW per minute for speech recognition and speaker diarization combined. In September 2026, when I transcribed the backlog of past calls all at once, the bill came to about 470,000 KRW; in a normal month like October, it was about 90,000 KRW through the 21st.
 
 The electricity for a Mac Studio that is always on, and the few minutes a day I spend checking the results, are costs too.
 
@@ -196,7 +196,7 @@ Because Iroha is constantly reading other people's emails and call transcripts, 
 
 Because the first rule cannot be fully enforced by instructions alone, the jobs that read calls and email are given no file, terminal, or web tools. Even if she did follow an injected instruction, the most she could do is create a to-do or post a message.
 
-Here is where the words of the people who call and email me end up. Recordings pass through Google Drive and CLOVA Speech and come to rest in the database on the Mac; transcripts and original emails go to OpenAI's model. Summaries stay only in a Slack workspace I use alone.
+Here is where the words of the people who call and email me end up. Recordings pass through Google Drive and CLOVA Speech and come to rest in the database on the Mac; transcripts and original emails go to OpenAI's model. Summaries stay in a Slack workspace I use alone and in the context records, and the to-dos pulled from them go into Structured.
 
 This setup is possible because these are my personal calls and emails. For business calls, you would need to look at the other party's consent and your organization's policy on sending data outside first.
 
@@ -225,13 +225,13 @@ What jobs can't you hand to an AI assistant just by asking?
 
 :::see-also
 - [repo] [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-- [docs] [Hermes Agent: Skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)
-- [docs] [Hermes Agent: Cron Jobs](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron)
-- [docs] [Hermes Agent: Webhooks](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks)
-- [docs] [Hermes Agent: Slack](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack)
-- [docs] [Hermes Agent: MCP](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)
-- [docs] [Hermes Agent: Memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory)
-- [docs] [Hermes Agent: Google Workspace](https://hermes-agent.nousresearch.com/docs/user-guide/skills/google-workspace)
+- [docs] [Hermes Agent: Skills](https://hermesagent.com/docs/user-guide/features/skills)
+- [docs] [Hermes Agent: Cron Jobs](https://hermesagent.com/docs/user-guide/features/cron)
+- [docs] [Hermes Agent: Webhooks](https://hermesagent.com/docs/user-guide/messaging/webhooks)
+- [docs] [Hermes Agent: Slack](https://hermesagent.com/docs/user-guide/messaging/slack)
+- [docs] [Hermes Agent: MCP](https://hermesagent.com/docs/user-guide/features/mcp)
+- [docs] [Hermes Agent: Memory](https://hermesagent.com/docs/user-guide/features/memory)
+- [docs] [Hermes Agent: Google Workspace](https://hermesagent.com/docs/user-guide/skills/google-workspace)
 - [article] [Boost Your Workflow with Structured MCP](https://structured.app/blog/structured-mcp)
 - [docs] [How to Use the Structured MCP Server](https://help.structured.app/en/articles/9871042)
 - [docs] [CLOVA Speech API](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech)

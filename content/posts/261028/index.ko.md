@@ -94,7 +94,7 @@ CLOVA Speech 합의는 맥락 기록에 이미 있던 사람·회사만 세고, 
 시험은 운영 기록을 읽기만 하고 운영과 따로 돌렸습니다. 맥락 기록은 복사본에서 시험한 통화가 남긴 흔적을 지우고 썼습니다.
 
 - **기기**: Mac Studio(Apple M1 Max, 메모리 64GB), macOS 27.0.1
-- **음성 인식 서버**: [oMLX](https://github.com/jundot/omlx) 0.7.2(내장 [mlx-audio](https://github.com/Blaizzy/mlx-audio) 0.4.3)
+- **음성 인식 서버**: [oMLX](https://github.com/jundot/omlx) 0.7.2(내장 [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) 0.4.3)
 - **화자 분리**: pyannote.audio 4.0.7, speaker-diarization-community-1
 - **추출**: Hermes Agent v0.22.2, 운영과 같은 Codex
 
@@ -121,7 +121,7 @@ CLOVA Speech 합의는 맥락 기록에 이미 있던 사람·회사만 세고, 
 
 [STT 모델 실제 성능 비교: 한국어 회의 녹음 35분, 7개 모델 테스트](https://blog.dongjun.win/posts/korean-stt-7-model-comparison/)는 같은 turbo 모델이라도 WhisperKit이 faster-whisper보다 용어를 더 잘 알아들었다고 보고합니다. Qwen3-ASR과 Cohere Transcribe는 [2026 한국어 유튜브 STT(ASR) 모델 및 런타임 분석](https://wikidocs.net/343561)에서 알게 됐습니다.
 
-- **WhisperKit**: Argmax가 만든 Apple 기기용 Whisper 실행기입니다. 같은 turbo 모델을 Apple 칩의 AI 전용 장치인 Neural Engine에서 돌려서, GPU를 쓰는 다른 작업과 다투지 않습니다. whisperkit-cli 1.1.1을 썼습니다.
+- **WhisperKit**: Argmax가 만든 Apple 기기용 Whisper 실행기이고, whisperkit-cli 1.1.1을 썼습니다. 같은 turbo 모델을 Apple 칩의 AI 전용 장치인 Neural Engine에서 돌려서, GPU를 쓰는 다른 작업과 다투지 않습니다.
 - **Qwen3-ASR 1.7B**: Qwen 팀이 2026년 1월에 공개한 음성 인식 모델입니다. 언어 모델 Qwen3에 음성 인코더를 붙인 구조이고, 한국어를 포함해 30개 언어를 받아 적고, Apache 2.0 라이선스입니다.
 - **Cohere Transcribe 03-2026**: Cohere가 2026년 3월에 공개한 2B(매개변수 약 20억 개) 모델입니다. 한국어를 포함해 14개 언어를 지원하고, Apache 2.0 라이선스입니다.
 
@@ -179,7 +179,7 @@ Qwen3-ASR은 시스템 프롬프트에 넣은 문맥을 배경 지식으로 쓰�
 
 이때까지 추출로 견준 값은 CLOVA Speech 추출 한 번을 정답으로 쓴 것이라, Whisper turbo와의 차이가 재실행의 흔들림 안이었습니다. 엔진 사이의 추출 차이는 뒤의 후보 보강 그림에 다시 적었습니다.
 
-WhisperKit은 Neural Engine에서 돌아 GPU를 다투지 않는다는 장점이 있었지만, 이름 적중이 Whisper turbo와 거의 같았습니다. Qwen3-ASR은 대신 단어 시각이 없어서 정렬 모델과 4분 조각 나누기가 더 붙고, 정렬 모델이 메모리 3.7GB를 더 씁니다.
+WhisperKit은 Neural Engine에서 돌아 GPU를 다투지 않는다는 장점이 있었지만, 이름 적중이 Whisper turbo와 거의 같았습니다. Qwen3-ASR은 대신 단어 시각이 없어서 뒤에 소개할 정렬 모델과 4분 조각 나누기가 더 붙고, 정렬 모델이 메모리 3.7GB를 더 씁니다.
 
 이름 연결은 엔진과 상관없이 후보 규칙도 보강해야 했습니다. 아래에는 Whisper 시험 때 만든 작은 화자 흡수와, 해보고 버린 시도도 같이 적었습니다.
 
@@ -369,7 +369,7 @@ CLOVA Speech가 맞은 것이 3문항, 로컬이 맞은 것이 4문항이었습�
 - [repo] [openai/whisper](https://github.com/openai/whisper)
 - [article] [Whisper large-v3-turbo 공개](https://github.com/openai/whisper/discussions/2363)
 - [repo] [oMLX](https://github.com/jundot/omlx)
-- [repo] [mlx-audio](https://github.com/Blaizzy/mlx-audio)
+- [repo] [mlx-audio](https://github.com/Neywa-Labs/mlx-audio)
 - [docs] [CLOVA Speech API](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech)
 - [article] [STT 모델 실제 성능 비교: 한국어 회의 녹음 35분, 7개 모델 테스트](https://blog.dongjun.win/posts/korean-stt-7-model-comparison/)
 - [article] [2026 한국어 유튜브 STT(ASR) 모델 및 런타임 분석](https://wikidocs.net/343561)

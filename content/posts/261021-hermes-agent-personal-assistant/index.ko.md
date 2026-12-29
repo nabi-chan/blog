@@ -3,6 +3,7 @@ title: "Hermes Agent로 나만의 개인 비서 만들기"
 seoTitle: "Hermes Agent로 나만의 AI 개인 비서 만들기: 통화·메일 기억, Slack 답변, 할 일 관리"
 description: "Hermes Agent로 만든 AI 비서 이로하가 통화와 메일을 기억하고, Slack 질문에 답하고, 할 일을 챙기는 과정을 실제 사례로 정리했습니다."
 date: "2026-10-21 12:00"
+updated: "2026-12-29"
 categories: ["hermes-agent", "ai"]
 keywords: ["Hermes Agent", "Hermes Agent 사용법", "AI 개인 비서 만들기", "AI 에이전트", "MCP", "Slack AI 비서", "업무 자동화", "Nous Research"]
 draft: false
@@ -197,9 +198,9 @@ Structured는 AI 에이전트가 할 일을 읽고 쓸 수 있는 연결 창구�
 
 첫 번째 규칙은 지시만으로는 완전히 막히지 않아서, 통화와 메일을 읽는 작업에는 파일·터미널·웹 도구를 주지 않았습니다. 지시를 따르더라도 할 일을 만들거나 메시지를 남기는 것 이상은 못 합니다.
 
-통화 상대와 메일 발신자의 말은 이렇게 흘러갑니다. 녹음은 Google Drive와 CLOVA Speech를 거쳐 Mac의 데이터베이스에 남고, 전사록과 메일 원문은 OpenAI의 모델로 들어갑니다. 요약은 저 혼자 쓰는 Slack에만 남습니다.
+통화 상대와 메일 발신자의 말은 이렇게 흘러갑니다. 녹음은 Google Drive와 CLOVA Speech를 거쳐 Mac의 데이터베이스에 남고, 전사록과 메일 원문은 OpenAI의 모델로 들어갑니다. 요약은 저 혼자 쓰는 Slack과 맥락 기록에 남고, 뽑은 할 일은 Structured에 들어갑니다.
 
-제 개인 통화와 메일이라 가능한 구성이고, 회사 통화라면 상대방 동의와 외부 전송 정책을 먼저 봐야 합니다.
+저의 개인 통화와 메일이라 가능한 구성이고, 회사 통화라면 상대방 동의와 외부 전송 정책을 먼저 봐야 합니다.
 
 ## 좋았던 점과 손이 가는 점
 
@@ -226,13 +227,13 @@ Structured는 AI 에이전트가 할 일을 읽고 쓸 수 있는 연결 창구�
 
 :::see-also
 - [repo] [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-- [docs] [Hermes Agent: Skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)
-- [docs] [Hermes Agent: Cron Jobs](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron)
-- [docs] [Hermes Agent: Webhooks](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks)
-- [docs] [Hermes Agent: Slack](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack)
-- [docs] [Hermes Agent: MCP](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)
-- [docs] [Hermes Agent: Memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory)
-- [docs] [Hermes Agent: Google Workspace](https://hermes-agent.nousresearch.com/docs/user-guide/skills/google-workspace)
+- [docs] [Hermes Agent: Skills](https://hermesagent.com/docs/user-guide/features/skills)
+- [docs] [Hermes Agent: Cron Jobs](https://hermesagent.com/docs/user-guide/features/cron)
+- [docs] [Hermes Agent: Webhooks](https://hermesagent.com/docs/user-guide/messaging/webhooks)
+- [docs] [Hermes Agent: Slack](https://hermesagent.com/docs/user-guide/messaging/slack)
+- [docs] [Hermes Agent: MCP](https://hermesagent.com/docs/user-guide/features/mcp)
+- [docs] [Hermes Agent: Memory](https://hermesagent.com/docs/user-guide/features/memory)
+- [docs] [Hermes Agent: Google Workspace](https://hermesagent.com/docs/user-guide/skills/google-workspace)
 - [article] [Boost Your Workflow with Structured MCP](https://structured.app/blog/structured-mcp)
 - [docs] [Structured MCP 도움말](https://help.structured.app/en/articles/9871042)
 - [docs] [CLOVA Speech API](https://api.ncloud-docs.com/docs/ai-application-service-clovaspeech)
