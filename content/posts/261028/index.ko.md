@@ -3,6 +3,7 @@ title: "통화 전사를 로컬 STT로 옮길 수 있을까?"
 seoTitle: "한국어 통화 로컬 STT 비교: Whisper, Qwen3-ASR, pyannote 화자 분리와 CLOVA Speech"
 description: "통화 전사를 CLOVA Speech에서 Mac Studio의 로컬 모델로 바꿔도 AI 비서가 뽑는 요약·할 일·약속·사람 이름이 그대로일까요? Whisper, Qwen3-ASR로 시험하고 비교 기준까지 다시 세운 과정입니다."
 date: "2026-10-28 12:00"
+updated: "2026-12-29"
 categories: ["ai", "hermes-agent"]
 keywords: ["로컬 STT", "한국어 STT 비교", "Whisper 한국어", "Qwen3-ASR 한국어", "WhisperKit", "pyannote 화자 분리", "CLOVA Speech 대안", "통화 녹음 전사", "Whisper initial_prompt"]
 draft: false
@@ -260,7 +261,7 @@ CLOVA Speech 합의보다 좁게, CLOVA Speech 세 실행이 모두 뽑은 64개
 
 두 번 돌린 설정은 두 값을 함께 적었습니다. 두 번 돌린 네 설정 중 셋은 두 번 같은 재현율을 냈고, 1차 전사 기준 힌트는 3%p 흔들렸습니다.
 
-힌트 없는 Qwen3-ASR(81%, 약어 읽기 포함)과 통화 상대 기준 힌트에 약어 읽기를 더한 설정(84%)을 견주면 힌트가 더한 몫은 3%p쯤이고, Whisper turbo(77%)와의 나머지 차이가 엔진과 정렬 쪽 몫입니다.
+통화 상대 기준 힌트에 약어 읽기를 더한 설정(84%)은 Whisper turbo(77%)보다 7%p 높습니다. 이 중 힌트가 더한 몫은 힌트 없는 Qwen3-ASR(81%, 약어 읽기 포함)과 견주면 3%p쯤이고, 약어 읽기가 더한 몫은 1%p쯤입니다. 나머지 3%p쯤이 엔진과 정렬 쪽 몫입니다.
 
 보강 셋은 재현율을 83%에서 89%로 올리는 동안 정답 밖 추가를 거의 늘리지 않았습니다. 약속은 마지막 로컬 설정에서 73~77건으로, CLOVA Speech(76~79건)와 비슷했습니다.
 

@@ -3,7 +3,7 @@ title: "Can Call Transcription Move to Local STT?"
 seoTitle: "Local Speech-to-Text for Korean Phone Calls: Whisper vs Qwen3-ASR, pyannote, CLOVA Speech"
 description: "Can local STT on a Mac Studio replace CLOVA Speech for Korean calls? Whisper vs Qwen3-ASR, judged by the to-dos, promises, and names my AI assistant extracts."
 keywords: ["local speech to text", "Korean speech recognition", "Whisper Korean accuracy", "Qwen3-ASR Korean", "WhisperKit vs Whisper", "pyannote speaker diarization", "CLOVA Speech alternative", "phone call transcription", "Whisper initial_prompt", "Qwen3-ASR vs Whisper"]
-sourceHash: "be0744c1fdfc2e626827484431025e7c5e0ea2bda18917f130139101531e6c87"
+sourceHash: "4e115bb89593df8e6a87d8b4a788a311426d9014e4ade829d6076e62a8fa0628"
 translationStatus: reviewed
 ---
 
@@ -259,7 +259,7 @@ The numbers: recall and extras by setup
 
 For setups run twice, both values are listed. Of the four setups run twice, three gave the same recall both times, and first-pass hints swung by 3 points.
 
-Comparing Qwen3-ASR without hints (81%, with acronym readings) against contact-based hints plus acronym readings (84%), the hints added about 3 points, and the rest of the gap from Whisper turbo (77%) belongs to the engine and alignment.
+Contact-based hints plus acronym readings (84%) came out 7 points above Whisper turbo (77%). Of that, the hints added about 3 points, judging by Qwen3-ASR without hints (81%, with acronym readings), and acronym readings added about 1 point. The remaining 3 points or so belong to the engine and alignment.
 
 The three fixes raised recall from 83% to 89% while barely increasing extras. Promises in the final local setup came to 73–77, similar to CLOVA Speech (76–79).
 

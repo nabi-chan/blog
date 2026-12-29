@@ -3,7 +3,7 @@ title: "Hermes Agent: Building a Personal AI Assistant"
 seoTitle: "Hermes Agent: Build a Personal AI Assistant That Remembers Calls, Email, and To-Dos"
 description: "How Iroha, an AI assistant built on Hermes Agent, remembers my calls and emails, answers questions in Slack, and keeps my to-do list. A real-world setup."
 keywords: ["Hermes Agent", "Hermes Agent tutorial", "personal AI assistant", "AI agent", "MCP", "Slack AI assistant", "workflow automation", "Nous Research"]
-sourceHash: "948dadb3a6ea9569327c503a6327884e508763e51a3b36157f1c2d6ce661f490"
+sourceHash: "18dd7099ead1e03efb43809737bc946726becf7f2603aa2e7b293948cda776d6"
 translationStatus: reviewed
 ---
 
@@ -182,7 +182,9 @@ The to-do digest that arrives three times a day is not something Iroha composes 
 
 For the model, I subscribe to ChatGPT Pro. It costs $150 a month, and Iroha connects to the model through Codex.
 
-Transcription cost scales with call volume. CLOVA Speech charges 28 KRW per minute for speech recognition and speaker diarization combined. In September 2026, when I transcribed the backlog of past calls all at once, the bill came to about 470,000 KRW; in a normal month like October, it was about 90,000 KRW through the 21st.
+Transcription cost scales with call volume. CLOVA Speech charges 28 KRW per minute for speech recognition and speaker diarization combined.
+
+In September 2026, when I transcribed past calls all at once, the bill came to about 470,000 KRW. In October it was about 90,000 KRW through the 21st, mostly for transcribing the rest of those past calls. Counting only the new calls I made in October, 43 calls totaling 3 hours, it comes to about 5,000 KRW.
 
 The electricity for a Mac Studio that is always on, and the few minutes a day I spend checking the results, are costs too.
 
