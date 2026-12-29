@@ -119,6 +119,7 @@ pnpm dev                         # http://localhost:3000
 - 쓰기 요청은 같은 Origin 과 `application/json` 만 받는다.
 - 은솔 판정(Access JWT)은 실패하면 닫힌다. 설정값이 비었거나 검증이 실패하면 은솔이 아니다.
 - 비밀번호 해시(PBKDF2) 전에 Turnstile 과 시도 제한을 먼저 통과해야 한다. CPU 를 태우지 못하게 하려는 순서다.
+- 조회수는 네트워크(IPv4 주소, IPv6 `/64`) 하나에서 하루 30명까지만 새로 센다(`NETWORK_DAILY_VISITORS`). 넘으면 기록 없이 지금 수만 돌려준다. UA 만 바꾼 반복 요청이 D1 하루 쓰기 한도를 채우지 못하게 하려는 것이다.
 - 바인딩·시크릿은 `fetch`·`scheduled` 인자의 `env` 로 읽는다. 모듈 최상단에서 읽지 않는다.
 - 새 변수·시크릿을 만들면 `.dev.vars.example` 에도 넣고 `pnpm cf-typegen` 을 돌린다.
 
