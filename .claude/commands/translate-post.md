@@ -27,7 +27,7 @@ argument-hint: <slug>
 
 ## 2. 1차 번역하기
 
-- frontmatter 는 `title`, `seoTitle`, `description`, `keywords`, `sourceHash`, `translationStatus` 만 둔다. `date`, `updated`, `categories`, `draft` 는 ko 에서 상속하므로 쓰지 않는다.
+- frontmatter 는 `title`, `seoTitle`, `description`, `keywords`, `sourceHash`, `translationStatus` 만 둔다. `date`, `updated`, `categories`, `series`, `draft` 는 ko 에서 상속하므로 쓰지 않는다.
 
   ```yaml
   ---

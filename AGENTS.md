@@ -208,6 +208,7 @@ pnpm dev                         # http://localhost:3000
 - 커맨드: `/write-post`, `/refine-post`, `/translate-post`, `/audit` (`.claude/commands/`)
 - 문체: `docs/writing/style-guide.md`
 - 글 폴더: `content/posts/<YYMMDD(-kebab)?>/index.ko.md` (+ `index.en.md`, 글 옆 이미지). `YYMMDD` 는 frontmatter `date`(KST)와 같고, 하루에 한 편만 쓴다.
-- 카테고리 표시 이름은 `content/categories.yaml`, 용어는 `content/glossary.yaml` 에 ko/en 으로 둔다.
+- 카테고리 표시 이름은 `content/categories.yaml`, 시리즈 표시 이름은 `content/series.yaml`, 용어는 `content/glossary.yaml` 에 ko/en 으로 둔다.
+- 이어지는 글은 ko frontmatter 의 `series: { key, order }` 로 묶는다. en 은 상속하고, 그 언어로 보이는 글이 2편 이상일 때만 글 화면에 시리즈가 보인다.
 - frontmatter 의 `title`·`seoTitle`·`keywords`·`categories` 를 쓰는 기준은 `docs/writing/style-guide.md` 7절에 있다.
 - 공개는 ko frontmatter 의 `draft` 를 `false` 로 바꿔서 한다. `draft: true` 인 글은 배포해도 프리렌더·sitemap·RSS 에서 빠져 사이트에 나오지 않는다.

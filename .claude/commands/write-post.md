@@ -56,6 +56,13 @@ argument-hint: <초안 또는 초안 파일 경로>
   ```
 
 - `title`, `seoTitle`, `keywords`, `categories` 는 문체 가이드 7절을 따른다. 카테고리는 `content/categories.yaml` 에 있는 것을 먼저 쓴다.
+- 앞 글에 이어지는 글이면 은솔에게 확인한 뒤 `series` 를 넣는다. 키는 `content/series.yaml` 에 있어야 하고, `order` 는 그 시리즈 안에서 겹치지 않는 순서다.
+
+  ```yaml
+  series:
+    key: personal-assistant
+    order: 2
+  ```
 - 이미지는 글 폴더에 둔다. 상대 경로로 쓰고(`![대체 텍스트](./diagram.png "캡션")`), 대체 텍스트를 꼭 쓴다.
   - 한글·공백 파일 이름도 된다.
   - 폭을 줄이려면 `?w=400` 을 붙인다.

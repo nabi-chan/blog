@@ -7,10 +7,11 @@ import { ViewCount, useViewCounts } from '~/features/view-count'
 import { getLocale, m } from '~/shared/i18n'
 import { formatDate } from '~/shared/lib/date'
 import { useActiveHeading } from '../lib/useActiveHeading'
+import { SeriesNav, SeriesPager } from './SeriesNav'
 import { Toc } from './Toc'
 
 export function PostPage({ page }: { page: PostPageData }) {
-  const { post, html, toc, terms, categories } = page
+  const { post, html, toc, terms, categories, series } = page
   const body = useRef<HTMLDivElement>(null)
   const locale = getLocale()
   const activeId = useActiveHeading(toc.map((item) => item.id))
@@ -41,11 +42,13 @@ export function PostPage({ page }: { page: PostPageData }) {
         </header>
         <div className="post-columns">
           <div className="post-main">
+            {series && <SeriesNav series={series} />}
             <Toc items={toc} title={m.post_toc()} variant="compact" activeId={activeId} />
             {/* 본문은 빌드 시점에 만든 HTML 이다. 프리렌더 HTML 과 hydration 데이터에 같은 문자열이 실린다 */}
             <div ref={body} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
             <TermTooltips container={body} terms={terms} />
             <WidgetMounter container={body} />
+            {series && <SeriesPager series={series} />}
             <CommentSection slug={post.slug} />
           </div>
           <aside className="post-aside">

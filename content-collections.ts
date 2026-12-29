@@ -12,6 +12,7 @@ import {
   renderMarkdown,
   resolveEnPost,
   sameDayConflicts,
+  validateSeries,
   validateSlug,
   writeAssets,
 } from './src/entities/post/index.build'
@@ -91,6 +92,17 @@ type GlossaryDoc = { terms: Array<{ key: string; ko: Glossary[string]['ko']; en:
 const toGlossary = (docs: GlossaryDoc[]): Glossary =>
   Object.fromEntries((docs[0]?.terms ?? []).map(({ key, ko, en }) => [key, { ko, en }]))
 
+// 시리즈 표시 이름. content/series.yaml 에 categories.yaml 과 같은 모양으로 둔다
+const seriesLabels = defineCollection({
+  name: 'seriesLabels',
+  directory: 'content',
+  include: 'series.yaml',
+  parser: 'yaml',
+  schema: z.object({
+    series: z.array(z.object({ key: z.string().regex(KEY_PATTERN), ko: z.string().min(1), en: z.string().min(1) })),
+  }),
+})
+
 const koPosts = defineCollection({
   name: 'koPosts',
   directory: 'content/posts',
@@ -106,6 +118,8 @@ const koPosts = defineCollection({
     date: z.string(),
     updated: z.string().optional(),
     categories: z.array(z.string().regex(KEY_PATTERN)).min(1),
+    // 이어지는 글 묶음. en 은 ko 에서 상속한다. sourceHash 에는 넣지 않는다 (붙이거나 순서를 바꿔도 번역이 낡지 않게)
+    series: z.object({ key: z.string().regex(KEY_PATTERN), order: z.number().int().positive() }).optional(),
     draft: z.boolean().default(false),
     content: z.string(),
   }),
@@ -113,9 +127,16 @@ const koPosts = defineCollection({
     const slug = doc._meta.directory
     const date = parseKstDate(doc.date)
     validateSlug(slug, date)
+    const siblings = await collection.documents()
     // 하루 한 편: draft 여부와 상관없이 같은 날짜 폴더가 둘이면 멈춘다
-    const conflicts = sameDayConflicts(slug, (await collection.documents()).map((sibling) => sibling._meta.directory))
+    const conflicts = sameDayConflicts(slug, siblings.map((sibling) => sibling._meta.directory))
     if (conflicts.length > 0) throw new Error(`${slug}: 같은 날짜의 글이 이미 있습니다 (${conflicts.join(', ')}). 하루에 한 편만 씁니다`)
+    if (doc.series) {
+      validateSeries(slug, doc.series, {
+        keys: (documents(seriesLabels)[0]?.series ?? []).map((label) => label.key),
+        siblings: siblings.map((sibling) => ({ slug: sibling._meta.directory, series: sibling.series })),
+      })
+    }
     if (doc.draft && isProduction()) return skip('draft')
     await writeOgImage(postCard({ title: doc.title, date, locale: 'ko' }), ogFile('ko', slug), OG_CACHE_DIR)
     // 한국어 본문의 내부 링크는 언제나 한국어 글을 가리키므로 영어 번역본 목록이 필요 없다
@@ -138,6 +159,7 @@ const koPosts = defineCollection({
       keywords: doc.keywords,
       updated: doc.updated === undefined ? undefined : parseKstDate(doc.updated),
       categories: doc.categories,
+      series: doc.series,
       draft: doc.draft,
       sourceHash: computeSourceHash({ title: doc.title, description: doc.description, seoTitle: doc.seoTitle, keywords: doc.keywords, body: doc.content }),
       html: body.html,
@@ -206,6 +228,8 @@ const enPosts = defineCollection({
     })
     return {
       ...result.post,
+      // 시리즈는 원문에서 상속한다. 영어 화면에는 번역 있는 글끼리만 묶여 보인다 (post-queries 의 seriesFor)
+      series: ko?.series,
       seoTitle: doc.seoTitle,
       keywords: doc.keywords,
       html: body.html,
@@ -266,7 +290,7 @@ const serverOnlyHook: WriterHook = async ({ fileType, content }) => {
 export default defineConfig({
   // 컬렉션은 이 순서대로 하나씩 변환되고, 변환이 끝난 컬렉션의 documents() 는 변환 결과를 돌려준다.
   // enPosts 가 원문의 content 와 draft 를 그대로 봐야 하므로 koPosts 보다 먼저 둔다
-  // glossary 는 글보다 먼저 둔다. 글 변환이 용어집을 읽는다
-  content: [glossary, enPosts, koPosts, lobbyIntros, categoryLabels],
+  // glossary·seriesLabels 는 글보다 먼저 둔다. 글 변환이 용어집과 시리즈 표시 이름을 읽는다
+  content: [glossary, seriesLabels, enPosts, koPosts, lobbyIntros, categoryLabels],
   hooks: { writer: [serverOnlyHook] },
 })

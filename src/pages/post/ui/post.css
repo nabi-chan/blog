@@ -125,3 +125,127 @@
   color: var(--ink);
   font-weight: 700;
 }
+
+/* 시리즈: 본문 위 상자(이름·위치·글 목록)와 본문 아래 이전·다음 글 */
+.series {
+  margin-bottom: 2.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border-radius: 10px;
+}
+
+/* 좁은 화면에서 바로 아래 목차 접기 블록이 오면 두 상자 사이를 좁힌다 */
+@media (max-width: 1199px) {
+  .series:has(+ .toc-compact) {
+      margin-bottom: 1rem;
+    }
+}
+
+.series-position {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-title {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.series-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.4rem;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.series-list a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.series-list a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.series-list [aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.series-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.series-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.series-pager-link:hover {
+  border-color: var(--muted);
+}
+
+.series-pager-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.series-pager-label {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.series-pager-title {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 방향 화살표는 꾸밈이다. 글자(이전 글·다음 글)가 뜻을 전한다 */
+.series-pager-label::before,
+.series-pager-label::after {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  vertical-align: -0.12em;
+  background: currentColor;
+  mask: var(--icon-chevron) center / contain no-repeat;
+}
+
+.series-pager-previous .series-pager-label::before {
+  content: '';
+  margin-right: 0.25rem;
+  transform: rotate(180deg);
+}
+
+.series-pager-next .series-pager-label::after {
+  content: '';
+  margin-left: 0.25rem;
+}
+
+@media (max-width: 560px) {
+  .series-pager {
+      grid-template-columns: 1fr;
+    }
+
+  .series-pager-next {
+      grid-column: auto;
+    }
+}

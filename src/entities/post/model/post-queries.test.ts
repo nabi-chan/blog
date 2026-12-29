@@ -2,6 +2,7 @@ import type { Locale } from '~/shared/i18n'
 import { describe, expect, it } from 'vitest'
 import { type PostMeta, createPostIndex } from './post-index'
 import { type BodyKey, type PostBody, type PostSeo, type PostSource, categoryRefs, createPostQueries } from './post-queries'
+import type { SeriesRef } from '../source/series'
 
 const meta = (slug: string, locale: PostMeta['locale'], date: string, categories: string[]): PostMeta => ({
   slug,
@@ -37,6 +38,7 @@ const intros = new Map<Locale, PostBody>([['ko', { html: '<p>소개</p>', toc: [
 const glossary = {
   hydration: { ko: { name: '하이드레이션', definition: '정의 ko' }, en: { name: 'Hydration', definition: 'def en' } },
 }
+const noSeries = { series: new Map(), seriesLabels: [] }
 
 describe('categoryRefs', () => {
   it('언어별 라벨을 붙이고, 표에 없으면 키를 라벨로 쓴다', () => {
@@ -50,7 +52,7 @@ describe('categoryRefs', () => {
 
 describe('createPostQueries', () => {
   it('listPosts 는 그 언어 글과 카테고리 라벨을 돌려준다', () => {
-    const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros })
+    const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros, ...noSeries })
     expect(q.listPosts('en')).toEqual({
       posts: idx.list('en'),
       categories: [
@@ -61,7 +63,7 @@ describe('createPostQueries', () => {
   })
 
   it('listPosts 의 글에는 검색 제목·키워드가 없다 (목록 데이터에 싣지 않는다)', () => {
-    const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros })
+    const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros, ...noSeries })
     for (const post of q.listPosts('ko').posts) {
       expect(post).not.toHaveProperty('seoTitle')
       expect(post).not.toHaveProperty('keywords')
@@ -70,7 +72,7 @@ describe('createPostQueries', () => {
 })
 
 describe('getPostPage', () => {
-  const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros })
+  const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros, ...noSeries })
 
   it('글 메타·있는 언어·카테고리·본문을 돌려준다', () => {
     expect(q.getPostPage('en', 'both')).toEqual({
@@ -86,6 +88,7 @@ describe('getPostPage', () => {
       wordCount: 2,
       seoTitle: 'en search title',
       keywords: ['en keyword', 'second'],
+      series: null,
     })
   })
 
@@ -99,17 +102,84 @@ describe('getPostPage', () => {
   })
 
   it('메타는 있는데 본문이 없으면 데이터 오류로 던진다', () => {
-    expect(() => createPostQueries({ index: idx, categoryLabels: labels, bodies: new Map(), sources, seo, glossary, intros }).getPostPage('ko', 'both')).toThrow(
+    expect(() => createPostQueries({ index: idx, categoryLabels: labels, bodies: new Map(), sources, seo, glossary, intros, ...noSeries }).getPostPage('ko', 'both')).toThrow(
       /본문이나 원문이 없습니다/,
     )
-    expect(() => createPostQueries({ index: idx, categoryLabels: labels, bodies, sources: new Map(), seo, glossary, intros }).getPostPage('ko', 'both')).toThrow(
+    expect(() => createPostQueries({ index: idx, categoryLabels: labels, bodies, sources: new Map(), seo, glossary, intros, ...noSeries }).getPostPage('ko', 'both')).toThrow(
       /본문이나 원문이 없습니다/,
     )
   })
 })
 
+describe('getPostPage 의 시리즈', () => {
+  // ko: s1·s2·s3 은 hermes 시리즈(맵에는 order 를 섞어 넣음), solo 는 혼자인 시리즈, plain 은 시리즈 없음
+  // en: s2 와 solo 만 번역이 있다
+  const post = (slug: string, locale: PostMeta['locale'], day: string) => ({ ...meta(slug, locale, `2026-0${day}T00:00:00+09:00`, []), title: `${locale} ${slug}` })
+  const seriesIdx = createPostIndex(
+    [post('s1', 'ko', '1-01'), post('s2', 'ko', '2-01'), post('s3', 'ko', '3-01'), post('solo', 'ko', '4-01'), post('plain', 'ko', '5-01')],
+    [post('s2', 'en', '2-01'), post('solo', 'en', '4-01')],
+  )
+  const keys: BodyKey[] = ['ko/s1', 'ko/s2', 'ko/s3', 'ko/solo', 'ko/plain', 'en/s2', 'en/solo']
+  const q = createPostQueries({
+    index: seriesIdx,
+    categoryLabels: labels,
+    bodies: new Map(keys.map((key) => [key, { html: '', toc: [], terms: [] }])),
+    sources: new Map(keys.map((key) => [key, { markdown: '', wordCount: 0 }])),
+    seo: new Map(keys.map((key) => [key, { seoTitle: key, keywords: [key] }])),
+    glossary,
+    intros,
+    series: new Map<BodyKey, SeriesRef>([
+      ['ko/s1', { key: 'hermes', order: 1 }],
+      ['ko/s3', { key: 'hermes', order: 3 }],
+      ['ko/s2', { key: 'hermes', order: 2 }],
+      ['en/s2', { key: 'hermes', order: 2 }],
+      ['ko/solo', { key: 'unlabeled', order: 1 }],
+      ['en/solo', { key: 'unlabeled', order: 1 }],
+    ]),
+    seriesLabels: [{ key: 'hermes', ko: '헤르메스 비서', en: 'Hermes assistant' }],
+  })
+
+  it('보이는 글을 order 순으로 모으고 지금 글의 위치를 돌려준다', () => {
+    expect(q.getPostPage('ko', 's2')?.series).toEqual({
+      title: '헤르메스 비서',
+      posts: [
+        { slug: 's1', title: 'ko s1' },
+        { slug: 's2', title: 'ko s2' },
+        { slug: 's3', title: 'ko s3' },
+      ],
+      current: 1,
+    })
+    expect(q.getPostPage('ko', 's3')?.series?.current).toBe(2)
+  })
+
+  it('시리즈가 없거나, 그 언어로 보이는 글이 2편 미만이면 null 이다', () => {
+    expect(q.getPostPage('ko', 'plain')?.series).toBeNull()
+    expect(q.getPostPage('ko', 'solo')?.series).toBeNull()
+    // en 에는 s2 만 번역이 있어 혼자다. s1·s3 의 제목이 새지 않는다
+    expect(q.getPostPage('en', 's2')?.series).toBeNull()
+  })
+
+  it('표시 이름이 없으면 키를 이름으로 쓴다', () => {
+    const solo = createPostQueries({
+      index: createPostIndex([post('a', 'ko', '1-01'), post('b', 'ko', '2-01')], []),
+      categoryLabels: labels,
+      bodies: new Map([['ko/a', { html: '', toc: [], terms: [] }]]),
+      sources: new Map([['ko/a', { markdown: '', wordCount: 0 }]]),
+      seo: new Map([['ko/a', { seoTitle: 'a', keywords: ['a'] }]]),
+      glossary,
+      intros,
+      series: new Map<BodyKey, SeriesRef>([
+        ['ko/a', { key: 'unlabeled', order: 1 }],
+        ['ko/b', { key: 'unlabeled', order: 2 }],
+      ]),
+      seriesLabels: [],
+    })
+    expect(solo.getPostPage('ko', 'a')?.series?.title).toBe('unlabeled')
+  })
+})
+
 describe('getLobbyIntro', () => {
-  const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros })
+  const q = createPostQueries({ index: idx, categoryLabels: labels, bodies, sources, seo, glossary, intros, ...noSeries })
 
   it('그 언어 소개글 HTML 과 쓴 용어의 정의를 돌려준다', () => {
     expect(q.getLobbyIntro('ko')).toEqual({
@@ -136,6 +206,7 @@ describe('listFeed / getMarkdown', () => {
     seo,
     glossary,
     intros,
+    ...noSeries,
   })
 
   it('listFeed 는 draft 를 빼고 날짜 내림차순으로 본문·원문·카테고리를 돌려준다', () => {

@@ -50,5 +50,10 @@
   "site_title": "eunsol — 은솔의 이것저것 하는 블로그",
   "language_menu_label": "언어",
   "language_unavailable": "번역 없음",
-  "post_draft": "초안"
+  "post_draft": "초안",
+  "series_label": "시리즈",
+  "series_position": "{total}편 중 {current}번째",
+  "series_pager_label": "시리즈의 이전 글과 다음 글",
+  "series_previous": "이전 글",
+  "series_next": "다음 글"
 }

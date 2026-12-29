@@ -1,10 +1,14 @@
 import type { Locale } from '~/shared/i18n'
 import type { TocItem } from '../markdown/rehype-toc'
 import type { Glossary, GlossaryEntry } from '../markdown/remark-term'
+import type { SeriesRef } from '../source/series'
 import { type PostIndex, type PostMeta, collectCategories } from './post-index'
 
 export type CategoryRef = { key: string; label: string }
 export type CategoryLabels = Array<{ key: string; ko: string; en: string }>
+export type SeriesLabels = Array<{ key: string; ko: string; en: string }>
+// 글 화면의 시리즈 표시. posts 는 그 언어로 보이는 글만 order 순으로, current 는 지금 글의 posts 안 위치(0부터)다
+export type SeriesNav = { title: string; posts: Array<{ slug: string; title: string }>; current: number }
 
 export function categoryRefs(keys: string[], locale: Locale, labels: CategoryLabels): CategoryRef[] {
   const table = new Map(labels.map((label) => [label.key, label]))
@@ -28,6 +32,7 @@ export type PostPage = {
   wordCount: number
   seoTitle: string
   keywords: string[]
+  series: SeriesNav | null
 }
 
 export type LobbyIntro = { html: string; terms: Record<string, GlossaryEntry> }
@@ -51,6 +56,9 @@ export function createPostQueries(input: {
   seo: ReadonlyMap<BodyKey, PostSeo>
   glossary: Glossary
   intros: ReadonlyMap<Locale, PostBody>
+  // 시리즈가 있는 글만 들어 있다. 목록 데이터(PostMeta)에는 싣지 않는다
+  series: ReadonlyMap<BodyKey, SeriesRef>
+  seriesLabels: SeriesLabels
 }): PostQueries {
   // 본문에서 쓴 용어의 그 언어 정의만 내려보낸다 (툴팁용)
   const termsFor = (keys: string[], locale: Locale) =>
@@ -60,6 +68,26 @@ export function createPostQueries(input: {
     const value = map.get(`${locale}/${slug}`)
     if (value === undefined) throw new Error(`${locale}/${slug}: 글 메타는 있는데 본문이나 원문이 없습니다`)
     return value
+  }
+
+  // 그 언어의 공개 목록에서 같은 시리즈 글을 order 순으로 모은다. 프로덕션 목록에는 draft 가 없고 en 목록에는 번역 있는 글만 있어서,
+  // 보이지 않는 글은 제목도 개수도 드러나지 않는다. 보이는 글이 2편 미만이면 시리즈를 보이지 않는다
+  const seriesFor = (locale: Locale, slug: string): SeriesNav | null => {
+    const ref = input.series.get(`${locale}/${slug}`)
+    if (!ref) return null
+    const members = input.index
+      .list(locale)
+      .flatMap((post) => {
+        const other = input.series.get(`${locale}/${post.slug}`)
+        return other?.key === ref.key ? [{ post, order: other.order }] : []
+      })
+      .sort((a, b) => a.order - b.order)
+    if (members.length < 2) return null
+    return {
+      title: input.seriesLabels.find((label) => label.key === ref.key)?.[locale] ?? ref.key,
+      posts: members.map(({ post }) => ({ slug: post.slug, title: post.title })),
+      current: members.findIndex(({ post }) => post.slug === slug),
+    }
   }
 
   return {
@@ -80,6 +108,7 @@ export function createPostQueries(input: {
         terms: termsFor(body.terms, locale),
         wordCount: lookup(input.sources, locale, slug).wordCount,
         ...lookup(input.seo, locale, slug),
+        series: seriesFor(locale, slug),
       }
     },
     getLobbyIntro: (locale) => {

@@ -5,6 +5,9 @@ description: "Hermes Agent로 만든 AI 비서 이로하가 통화와 메일을 
 date: "2026-10-21 12:00"
 updated: "2026-12-29"
 categories: ["hermes-agent", "ai"]
+series:
+  key: personal-assistant
+  order: 1
 keywords: ["Hermes Agent", "Hermes Agent 사용법", "AI 개인 비서 만들기", "AI 에이전트", "MCP", "Slack AI 비서", "업무 자동화", "Nous Research"]
 draft: false
 ---

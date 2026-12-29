@@ -50,5 +50,10 @@
   "site_title": "eunsol — A bit of everything",
   "language_menu_label": "Language",
   "language_unavailable": "Not translated",
-  "post_draft": "Draft"
+  "post_draft": "Draft",
+  "series_label": "Series",
+  "series_position": "Part {current} of {total}",
+  "series_pager_label": "Previous and next in this series",
+  "series_previous": "Previous",
+  "series_next": "Next"
 }
