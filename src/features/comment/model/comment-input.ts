@@ -78,6 +78,11 @@ export function parseCommentDeletion(value: unknown, owner: boolean): CommentDel
   return { password, turnstileToken }
 }
 
+// 은솔 화면은 이름·비밀번호·Turnstile 을 아예 보내지 않는다. 방문자 화면은 비어 있어도 늘 보낸다
+export function omitsVisitorFields(value: unknown): boolean {
+  return isRecord(value) && !('author' in value || 'password' in value || 'turnstileToken' in value)
+}
+
 // 공백과 보이지 않는 문자를 지운 뒤 비교한다
 const normalizeName = (name: string) => removeInvisible(name.normalize('NFKC').toLowerCase())
 

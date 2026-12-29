@@ -224,3 +224,20 @@ describe('handleMe', () => {
     expect(await (await handleMe(owner())).json()).toMatchObject({ owner: true })
   })
 })
+
+describe('은솔 세션이 만료된 뒤', () => {
+  it('은솔 화면이 보낸 작성·수정·삭제는 401 login_expired 다', async () => {
+    const { comment } = await create(owner(), { body: '은솔 댓글' })
+    const expired = testContext(db)
+    for (const res of [(await create(expired, { body: '답글' })).res, await edit(expired, comment!.id, { body: '고침' }), await remove(expired, comment!.id, {})]) {
+      expect(res.status).toBe(401)
+      expect(await res.json()).toEqual({ error: 'login_expired' })
+    }
+  })
+
+  it('방문자 화면이 보낸 잘못된 입력은 그대로 400 이다', async () => {
+    const { res } = await create(testContext(db), { author: '', body: 'x', password: '1234', turnstileToken: 't' })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toEqual({ error: 'invalid_input' })
+  })
+})

@@ -1,5 +1,5 @@
 import { ATTEMPT_LIMITS, type ApiContext, apiError, json, readJson, releaseAttempt, reserveAttempt } from '~/shared/api/index.server'
-import { isReservedName, parseCommentDeletion, parseCommentEdit, parseNewComment } from '../model/comment-input'
+import { isReservedName, omitsVisitorFields, parseCommentDeletion, parseCommentEdit, parseNewComment } from '../model/comment-input'
 import {
   type CommentRow,
   deleteComment,
@@ -28,10 +28,16 @@ async function turnstileDenial(ctx: ApiContext, token: string): Promise<Response
   return null
 }
 
+// 화면은 은솔로 알고 보냈는데 은솔이 아니면 그사이 Access 세션이 끝난 것이다. 입력이 틀렸다고 하지 않고 다시 로그인하게 한다
+function inputDenial(value: unknown, asOwner: unknown): Response {
+  return asOwner !== null && omitsVisitorFields(value) ? apiError(401, 'login_expired') : apiError(400, 'invalid_input')
+}
+
 export async function handleCreateComment(request: Request, ctx: ApiContext, slug: string): Promise<Response> {
   const owner = await ctx.isOwner()
-  const input = parseNewComment(await readJson(request), owner)
-  if (!input) return apiError(400, 'invalid_input')
+  const value = await readJson(request)
+  const input = parseNewComment(value, owner)
+  if (!input) return inputDenial(value, parseNewComment(value, true))
   if (!ctx.postExists(slug)) return apiError(404, 'not_found')
   const base = { id: crypto.randomUUID(), post_slug: slug, body: input.body, created_at: ctx.now().toISOString(), updated_at: null }
   if (owner) {
@@ -85,8 +91,9 @@ async function authorize(
 
 export async function handleEditComment(request: Request, ctx: ApiContext, id: string): Promise<Response> {
   const owner = await ctx.isOwner()
-  const input = parseCommentEdit(await readJson(request), owner)
-  if (!input) return apiError(400, 'invalid_input')
+  const value = await readJson(request)
+  const input = parseCommentEdit(value, owner)
+  if (!input) return inputDenial(value, parseCommentEdit(value, true))
   const allowed = await authorize(ctx, id, owner, input)
   if (allowed instanceof Response) return allowed
   const updated = await updateCommentBody(ctx.db, id, input.body, ctx.now().toISOString())
@@ -96,8 +103,9 @@ export async function handleEditComment(request: Request, ctx: ApiContext, id: s
 
 export async function handleDeleteComment(request: Request, ctx: ApiContext, id: string): Promise<Response> {
   const owner = await ctx.isOwner()
-  const input = parseCommentDeletion(await readJson(request), owner)
-  if (!input) return apiError(400, 'invalid_input')
+  const value = await readJson(request)
+  const input = parseCommentDeletion(value, owner)
+  if (!input) return inputDenial(value, parseCommentDeletion(value, true))
   const allowed = await authorize(ctx, id, owner, input)
   if (allowed instanceof Response) return allowed
   await deleteComment(ctx.db, id)

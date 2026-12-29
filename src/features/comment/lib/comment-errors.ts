@@ -18,6 +18,8 @@ export function commentErrorMessage(code: ApiErrorCode | 'network'): string {
       return m.comment_error_not_found()
     case 'too_many_attempts':
       return m.comment_error_too_many_attempts()
+    case 'login_expired':
+      return m.comment_error_login_expired()
     case 'unavailable':
       return m.comment_error_unavailable()
     case 'network':

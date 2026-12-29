@@ -17,6 +17,7 @@ export type ApiErrorCode =
   | 'reserved_name'
   | 'not_found'
   | 'too_many_attempts'
+  | 'login_expired'
   | 'unavailable'
 
 export type MeDto = { owner: boolean; turnstileSiteKey: string }

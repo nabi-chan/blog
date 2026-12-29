@@ -40,6 +40,7 @@
   "comment_error_reserved_name": "That name is reserved.",
   "comment_error_not_found": "Comment or post not found.",
   "comment_error_too_many_attempts": "Too many attempts. Try again in 10 minutes.",
+  "comment_error_login_expired": "Your login has expired. Log in again in a new tab, then retry.",
   "comment_error_unavailable": "That didn't go through. Try again later.",
   "comment_error_network": "Check your connection.",
   "lobby_views_today": "Today",
