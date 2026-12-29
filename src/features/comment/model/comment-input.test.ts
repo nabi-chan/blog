@@ -30,6 +30,13 @@ describe('parseNewComment', () => {
     expect(parseNewComment({ ...valid, author: '👩\u200D💻' }, false)?.author).toBe('👩\u200D💻')
   })
 
+  it('보이지 않는 문자만 있는 이름과 본문은 받지 않는다', () => {
+    for (const blank of ['\u200B', '\u3164', '\u2800', '\u200D \u2060']) {
+      expect(parseNewComment({ ...valid, author: blank }, false)).toBeNull()
+      expect(parseNewComment({ ...valid, body: blank }, false)).toBeNull()
+    }
+  })
+
   it('본문은 줄바꿈을 \\n 으로 맞추고 앞뒤 공백을 자른다', () => {
     expect(parseNewComment({ ...valid, body: '  첫 줄\r\n\t둘째 줄  ' }, false)?.body).toBe('첫 줄\n\t둘째 줄')
   })
@@ -101,8 +108,8 @@ describe('isReservedName', () => {
     }
   })
 
-  it('보이지 않는 문자를 끼워도 막는다 (ZWSP, soft hyphen, word joiner, ZWJ)', () => {
-    for (const name of ['eun\u200Bsol', 'eun\u00ADsol', 'eun\u2060sol', '은\u200D솔', '\uFEFFnabi']) {
+  it('보이지 않는 문자를 끼워도 막는다 (ZWSP, soft hyphen, word joiner, ZWJ, 빈 점자)', () => {
+    for (const name of ['eun\u200Bsol', 'eun\u00ADsol', 'eun\u2060sol', '은\u200D솔', '\uFEFFnabi', 'eunsol\u2800']) {
       expect(isReservedName(name)).toBe(true)
     }
   })

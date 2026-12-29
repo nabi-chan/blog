@@ -1,4 +1,4 @@
-import { ATTEMPT_LIMITS, type ApiContext, apiError, isLimited, json, readJson, recordFailure } from '~/shared/api/index.server'
+import { ATTEMPT_LIMITS, type ApiContext, apiError, json, readJson, releaseAttempt, reserveAttempt } from '~/shared/api/index.server'
 import { isReservedName, parseCommentDeletion, parseCommentEdit, parseNewComment } from '../model/comment-input'
 import {
   type CommentRow,
@@ -71,17 +71,15 @@ async function authorize(
     { key: visitor, max: ATTEMPT_LIMITS.visitor },
     { key: comment, max: ATTEMPT_LIMITS.comment },
   ]
-  if (await isLimited(ctx.db, limits, now)) return apiError(429, 'too_many_attempts')
+  if (!(await reserveAttempt(ctx.db, limits, now))) return apiError(429, 'too_many_attempts')
   // 은솔 댓글에는 비밀번호가 없다. 아무 비밀번호로도 열리지 않고, 실패로 센다
   const matches =
     row.is_owner === 0 &&
     row.password_hash !== null &&
     row.password_salt !== null &&
     (await verifyPassword(input.password, ctx.pepper, { hash: row.password_hash, salt: row.password_salt }))
-  if (!matches) {
-    await recordFailure(ctx.db, [visitor, comment], now)
-    return apiError(403, 'wrong_password')
-  }
+  if (!matches) return apiError(403, 'wrong_password')
+  await releaseAttempt(ctx.db, [visitor, comment], now)
   return row
 }
 

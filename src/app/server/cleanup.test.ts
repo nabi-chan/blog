@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { ATTEMPT_WINDOW_SECONDS, recordFailure } from '~/shared/api/index.server'
+import { ATTEMPT_WINDOW_SECONDS, reserveAttempt } from '~/shared/api/index.server'
 import { cleanup } from './cleanup'
 import { createTestDb } from '~/shared/api/index.testing'
 import { recordView } from '~/features/view-count/index.testing'
@@ -17,8 +17,8 @@ describe('cleanup', () => {
     const now = new Date('2026-10-20T19:00:00Z')
     await recordView(db, { slug: '261020', day: '2026-10-19', visitor: 'old' })
     await recordView(db, { slug: '261020', day: '2026-10-21', visitor: 'today' })
-    await recordFailure(db, ['old'], new Date(now.getTime() - ATTEMPT_WINDOW_SECONDS * 1000))
-    await recordFailure(db, ['now'], now)
+    await reserveAttempt(db, [{ key: 'old', max: 5 }], new Date(now.getTime() - ATTEMPT_WINDOW_SECONDS * 1000))
+    await reserveAttempt(db, [{ key: 'now', max: 5 }], now)
     // 조회 한 번이 글과 사이트(*) 두 행을 남긴다
     expect(await cleanup(db, now)).toEqual({ views: 2, attempts: 1 })
     const { results } = await db.prepare('SELECT DISTINCT visitor FROM view_dedupe').all()

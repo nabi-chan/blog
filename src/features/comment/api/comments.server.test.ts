@@ -152,6 +152,35 @@ describe('handleEditComment / handleDeleteComment', () => {
     expect(await db.prepare('SELECT COUNT(*) AS n FROM comments').first('n')).toBe(1)
   })
 
+  it('동시에 보내도 방문자 한도인 5번까지만 비밀번호를 확인한다', async () => {
+    const ctx = testContext(db)
+    const { comment } = await create(ctx)
+    const id = comment!.id
+    const attempts = Array.from({ length: 20 }, (_, index) => remove(ctx, id, { password: `wrong${index}`, turnstileToken: 'tok' }))
+    const statuses = (await Promise.all(attempts)).map((res) => res.status)
+    expect(statuses.filter((status) => status === 403)).toHaveLength(5)
+    expect(statuses.filter((status) => status === 429)).toHaveLength(15)
+  })
+
+  it('한 방문자가 제한된 뒤에도 계속 보내서 댓글 한도를 채울 수는 없다', async () => {
+    const { comment } = await create(testContext(db))
+    const id = comment!.id
+    const attacker = testContext(db, { ip: '198.51.100.1' })
+    for (let count = 0; count < 15; count++) await remove(attacker, id, { password: 'wrong', turnstileToken: 'tok' })
+    expect((await remove(testContext(db), id, { password: 'pass1234', turnstileToken: 'tok' })).status).toBe(204)
+  })
+
+  it('맞는 비밀번호는 실패로 세지 않는다', async () => {
+    const ctx = testContext(db)
+    const { comment } = await create(ctx)
+    for (let count = 0; count < 7; count++) {
+      const res = await edit(ctx, comment!.id, { body: `고침 ${count}`, password: 'pass1234', turnstileToken: 'tok' })
+      expect(res.status).toBe(200)
+    }
+    const { results } = await db.prepare('SELECT count FROM attempts WHERE count > 0').all()
+    expect(results).toEqual([])
+  })
+
   it('여러 IP 로 한 댓글에 10번 틀리면 그 댓글은 429', async () => {
     const { comment } = await create(testContext(db))
     for (let count = 0; count < 10; count++) {

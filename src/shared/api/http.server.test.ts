@@ -80,6 +80,38 @@ describe('readJson', () => {
     expect(request.bodyUsed).toBe(false)
   })
 
+  it('Content-Length 가 없는 큰 본문은 한도를 넘는 순간 그만 읽는다', async () => {
+    let pulled = 0
+    let cancelled = false
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled += 1
+        if (pulled > 1000) controller.close()
+        else controller.enqueue(new Uint8Array(1024).fill(97))
+      },
+      cancel() {
+        cancelled = true
+      },
+    })
+    const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body, duplex: 'half' }
+    expect(await readJson(new Request(`${SITE}/api/x`, init as RequestInit))).toBeUndefined()
+    expect(cancelled).toBe(true)
+    expect(pulled).toBeLessThan(30)
+  })
+
+  it('조각 사이에서 나뉜 한글도 그대로 읽는다', async () => {
+    const bytes = new TextEncoder().encode('{"a":"은솔"}')
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(bytes.slice(0, 7))
+        controller.enqueue(bytes.slice(7))
+        controller.close()
+      },
+    })
+    const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body, duplex: 'half' }
+    expect(await readJson(new Request(`${SITE}/api/x`, init as RequestInit))).toEqual({ a: '은솔' })
+  })
+
   it('깨진 JSON 은 undefined', async () => {
     expect(await readJson(post('{a:'))).toBeUndefined()
   })
@@ -93,6 +125,12 @@ describe('safeReturnPath', () => {
 
   it('다른 사이트로 가거나 /admin 으로 되돌아가는 값은 / 로 바꾼다', () => {
     for (const value of [null, '', '261020', '//evil.com', '/\\evil.com', 'https://evil.com', '/admin', '/admin/', '/admin?return=/x']) {
+      expect(safeReturnPath(value)).toBe('/')
+    }
+  })
+
+  it('정리한 뒤에 // 로 시작하는 경로도 / 로 바꾼다', () => {
+    for (const value of ['/.//evil.com', '/x/..//evil.com/login', '/%2e//evil.com', '/./\\evil.com']) {
       expect(safeReturnPath(value)).toBe('/')
     }
   })

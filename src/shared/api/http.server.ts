@@ -32,14 +32,33 @@ export function readCookie(header: string | null, name: string): string | undefi
   return undefined
 }
 
+// 길이를 밝히지 않은 본문도 한도를 넘는 순간 그만 읽는다
+async function readTextUpTo(request: Request, maxBytes: number): Promise<string | undefined> {
+  if (request.body === null) return ''
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder()
+  let text = ''
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) return text + decoder.decode()
+    size += value.byteLength
+    if (size > maxBytes) {
+      await reader.cancel()
+      return undefined
+    }
+    text += decoder.decode(value, { stream: true })
+  }
+}
+
 // content-type 이 JSON 이 아니거나, 너무 크거나, 깨졌으면 undefined (호출하는 쪽이 400 으로 바꾼다)
 export async function readJson(request: Request, maxBytes = MAX_JSON_BYTES): Promise<unknown> {
   const type = request.headers.get('content-type') ?? ''
   if (!/^application\/json(\s*;|$)/i.test(type)) return undefined
-  // 길이를 미리 밝힌 큰 본문은 읽지도 않는다. 밝히지 않았으면 읽은 뒤에 잰다
+  // 길이를 미리 밝힌 큰 본문은 읽지도 않는다
   if (Number(request.headers.get('content-length') ?? 0) > maxBytes) return undefined
-  const text = await request.text()
-  if (new TextEncoder().encode(text).length > maxBytes) return undefined
+  const text = await readTextUpTo(request, maxBytes)
+  if (text === undefined) return undefined
   try {
     return JSON.parse(text)
   } catch {
@@ -53,7 +72,8 @@ const RETURN_BASE = 'https://return.invalid'
 export function safeReturnPath(value: string | null): string {
   if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return '/'
   const url = new URL(value, RETURN_BASE)
-  if (url.origin !== RETURN_BASE) return '/'
+  // "/.//evil.com" 은 정리되면 "//evil.com" 이 되어 다른 사이트로 간다. 정리한 뒤의 경로도 본다
+  if (url.origin !== RETURN_BASE || url.pathname.startsWith('//')) return '/'
   if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return '/'
   return `${url.pathname}${url.search}${url.hash}`
 }
