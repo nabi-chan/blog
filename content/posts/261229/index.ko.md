@@ -4,6 +4,9 @@ seoTitle: "Hermes Agent에서 Orca 봇으로 전환하는 이유: 에이전트 �
 description: "Hermes Agent로 만든 AI 비서를 왜 Orca의 봇으로 옮겼을까요? Hermes Agent를 쓰며 아쉬웠던 점과, 옮긴 뒤 좋아진 점과 남은 걱정을 공유합니다."
 date: "2026-12-29 12:00"
 categories: ["ai", "hermes-agent"]
+series:
+  key: personal-assistant
+  order: 2
 keywords: ["Hermes Agent 단점", "Hermes Agent 대안", "Orca 봇", "Orca AI 에이전트", "AI 에이전트 오케스트레이션", "AI 개인 비서", "Slack AI 비서", "MCP", "Claude Code 봇"]
 draft: false
 ---
