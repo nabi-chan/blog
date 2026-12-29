@@ -267,6 +267,76 @@
   border-radius: 10px;
 }
 
+/* 사건 타임라인: 왼쪽 세로선과 점, 항목마다 시각·제목·수치·설명.
+   선과 점은 꾸밈이라 글자 없이 그린다. RSS 처럼 CSS 가 없으면 번호 목록으로 읽힌다 */
+.prose .timeline {
+  margin: 2em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .timeline > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.75rem 1.75rem;
+}
+
+.prose .timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.prose .timeline > li::before {
+  content: '';
+  position: absolute;
+  left: calc(0.3125rem - 0.5px);
+  top: 1.15rem;
+  bottom: -0.35rem;
+  width: 1px;
+  background: var(--rule);
+}
+
+.prose .timeline > li:last-child::before {
+  display: none;
+}
+
+.prose .timeline > li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.prose .timeline > li > * {
+  margin: 0.4rem 0 0;
+}
+
+.prose .timeline > li > .timeline-time {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .timeline > li > .timeline-title {
+  margin-top: 0.1rem;
+  color: var(--ink);
+}
+
+.prose .timeline > li > .timeline-metric {
+  display: inline-block;
+  padding: 0 0.5rem;
+  background: var(--wash);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 문장 안 이미지는 글줄 안에 둔다 (Tailwind preflight 의 img display:block 을 되돌림) */
 .prose p :is(picture, img) {
   display: inline;

@@ -20,6 +20,7 @@ import { remarkDirectiveGuard } from './remark-directive-guard'
 import { remarkQuote } from './remark-quote'
 import { remarkSeeAlso } from './remark-see-also'
 import { type Glossary, type GlossaryEntry, remarkTerm } from './remark-term'
+import { remarkTimeline } from './remark-timeline'
 import { remarkWidget } from './remark-widget'
 
 export type { Glossary, GlossaryEntry, TocItem }
@@ -56,6 +57,7 @@ export async function renderMarkdown(markdown: string, opts: RenderOptions): Pro
     .use(remarkDetails)
     .use(remarkSeeAlso)
     .use(remarkQuote, { locale: opts.locale })
+    .use(remarkTimeline)
     .use(remarkTerm, { locale: opts.locale, glossary: opts.glossary })
     .use(remarkWidget, { names: opts.widgetNames })
     .use(remarkCallouts, { locale: opts.locale })

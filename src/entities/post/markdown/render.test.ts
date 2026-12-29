@@ -105,7 +105,7 @@ describe('renderMarkdown 본문 기능 통합', () => {
 })
 
 describe('renderMarkdown 디렉티브 통합', () => {
-  it('다섯 디렉티브와 본문 콜론 표현을 함께 처리한다', async () => {
+  it('여섯 디렉티브와 본문 콜론 표현을 함께 처리한다', async () => {
     const r = await renderMarkdown(
       [
         '비율은 key:value 입니다.',
@@ -134,6 +134,14 @@ describe('renderMarkdown 디렉티브 통합', () => {
         ':::widget-counter-demo',
         '대체 문장',
         ':::',
+        '',
+        '::::timeline',
+        ':::event{time="14:02" metric="에러율 12%"}',
+        '배포 시작',
+        '',
+        '설명 :term[하이드레이션]{key="hydration"}',
+        ':::',
+        '::::',
       ].join('\n'),
       opts,
     )
@@ -143,6 +151,9 @@ describe('renderMarkdown 디렉티브 통합', () => {
     expect(r.html).toContain('<blockquote class="bilingual-quote"><div class="quote-translation" lang="ko">')
     expect(r.html).toContain('<span class="term" data-term-key="hydration" tabindex="0">하이드레이션</span>')
     expect(r.html).toContain('<div class="widget" data-widget="counter-demo"><p>대체 문장</p></div>')
+    expect(r.html).toContain(
+      '<ol class="timeline" role="list"><li class="timeline-event"><p class="timeline-time">14:02</p><p class="timeline-title"><strong>배포 시작</strong></p><p class="timeline-metric">에러율 12%</p><p>설명 <span class="term"',
+    )
     expect(r.terms).toEqual(['hydration'])
   })
 

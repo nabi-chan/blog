@@ -22,6 +22,6 @@ describe('remarkDirectiveGuard', () => {
   })
 
   it('알려진 디렉티브는 건드리지 않는다', async () => {
-    await expect(run(':::details\n요약\n:::\n\n:term[x]{key="a"}\n\n:::widget-any\n:::')).resolves.toBeDefined()
+    await expect(run(':::details\n요약\n:::\n\n:term[x]{key="a"}\n\n:::widget-any\n:::\n\n::::timeline\n:::event\n:::\n::::')).resolves.toBeDefined()
   })
 })

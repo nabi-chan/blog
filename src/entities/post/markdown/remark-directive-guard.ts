@@ -3,7 +3,7 @@ import type { ContainerDirective, LeafDirective, TextDirective } from 'mdast-uti
 import { visit } from 'unist-util-visit'
 import type { VFile } from 'vfile'
 
-const KNOWN_CONTAINERS = new Set(['details', 'see-also', 'quote', 'translation', 'original'])
+const KNOWN_CONTAINERS = new Set(['details', 'see-also', 'quote', 'translation', 'original', 'timeline', 'event'])
 const KNOWN_TEXT = new Set(['term'])
 
 const isKnownContainer = (name: string) => KNOWN_CONTAINERS.has(name) || name.startsWith('widget-')
