@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 518" role="img" aria-labelledby="title desc">
+  <title id="title">How a conversation flows and what shares the memory</title>
+  <desc id="desc">Pi, on a laptop, sends the whole conversation to the oMLX API on the Mac Studio with every request and gets the answer back. oMLX shares the 64GB of memory in the Mac Studio with macOS and other apps, and uses it only up to the limit set by the memory guard. Inside oMLX are Glimmer with its drafter (pinned), a text-to-speech (TTS) model (pinned), and the hot cache that keeps the conversation already read. Cache that overflows the hot cache goes to the SSD.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="518" fill="#ffffff"/>
+  <rect class="box" x="52.0" y="16.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="44.0">Pi</text>
+  <text class="m mid" x="165.0" y="67.0">Coding agent on a laptop</text>
+  <text class="m" x="178.0" y="108.0">oMLX API: whole conversation on every request</text>
+  <rect class="box" x="20.0" y="124.0" width="680.0" height="270.0" rx="10"/>
+  <text class="b end" x="684.0" y="150.0">Mac Studio, 64GB memory</text>
+  <rect class="group" x="36.0" y="164.0" width="456.0" height="214.0" rx="10"/>
+  <text class="b end" x="476.0" y="190.0">oMLX: up to the guard limit</text>
+  <path class="edge" d="M165,86 V200" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect class="main" x="52.0" y="204.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="232.0">Glimmer + drafter</text>
+  <text class="m mid" x="165.0" y="255.0">Writes answers · pinned</text>
+  <rect class="tool" x="52.0" y="296.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="324.0">Text-to-speech</text>
+  <text class="m mid" x="165.0" y="347.0">Unrelated here · pinned</text>
+  <rect class="tool" x="330.0" y="204.0" width="146.0" height="66.0" rx="8"/>
+  <text class="h mid" x="403.0" y="232.0">hot cache</text>
+  <text class="m mid" x="403.0" y="255.0">Conversation read</text>
+  <path class="edge" d="M282,237 H326" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect class="tool" x="508.0" y="204.0" width="176.0" height="158.0" rx="8"/>
+  <text class="h mid" x="596.0" y="264.0">macOS + apps</text>
+  <text class="m mid" x="596.0" y="290.0">The more they use,</text>
+  <text class="m mid" x="596.0" y="312.0">the lower the limit</text>
+  <path class="edge" d="M403,274 V432" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="m" x="416.0" y="418.0">Overflow</text>
+  <rect class="box" x="330.0" y="436.0" width="146.0" height="66.0" rx="8"/>
+  <text class="h mid" x="403.0" y="464.0">SSD cache</text>
+  <text class="m mid" x="403.0" y="487.0">Outside memory</text>
+</svg>

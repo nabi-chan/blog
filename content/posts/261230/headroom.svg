@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="title desc">
+  <title id="title">조치마다 늘어나는 여유(GB)와 대신 잃는 것</title>
+  <desc id="desc">거절된 요청의 수치로 계산했다. 음성 합성 모델의 고정 풀기 약 3GB, 다른 앱 닫기는 앱마다 다름, 메모리 가드를 aggressive로 올리기 약 5GB 이상, hot cache 끄기 2.4GB, 이 대화의 컨텍스트 비우기 2GB 이상, 드래프터 빼기 약 3GB, oQ4e로 낮추기 2~3GB다. hot cache 끄기와 컨텍스트 비우기는 같은 hot cache를 비우므로 더해지지 않는다. 모자랐던 양은 0.14GB다.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="464" fill="#ffffff"/>
+  <text class="h" x="20.0" y="28.0">모자랐던 양</text>
+  <rect fill="#000000" x="366.0" y="11.0" width="7.0" height="22.0"/>
+  <text class="b" x="381.0" y="28.0">0.14GB</text>
+  <path d="M20,46 H700" stroke="#707070" stroke-width="1.2"/>
+  <text class="h" x="20.0" y="74.0">2</text>
+  <text class="h" x="44.0" y="74.0">음성 합성 모델 고정 풀기</text>
+  <text class="m" x="44.0" y="96.0">다시 쓸 때 올리는 시간을 기다림</text>
+  <path fill="#707070" d="M366,69 H512.0 a4,4 0 0 1 4,4 V87 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="529.0" y="85.0">약 3GB</text>
+  <path class="grid" d="M20,108.0 H700"/>
+  <text class="h" x="20.0" y="132.0">3</text>
+  <text class="h" x="44.0" y="132.0">다른 앱 닫기</text>
+  <text class="m" x="44.0" y="154.0">그동안 그 앱을 쓰지 못함</text>
+  <text class="m" x="366.0" y="143.0">앱마다 다름</text>
+  <path class="grid" d="M20,166.0 H700"/>
+  <text class="h" x="20.0" y="190.0">4</text>
+  <text class="h" x="44.0" y="190.0">메모리 가드 단계 올리기</text>
+  <text class="m" x="44.0" y="212.0">다른 앱이 느려질 수 있음</text>
+  <path fill="#707070" d="M366,185 H612.0 l11,11 l-11,11 H366 z"/>
+  <text class="b" x="629.0" y="201.0">5GB 이상</text>
+  <path class="grid" d="M20,224.0 H700"/>
+  <text class="h" x="20.0" y="248.0">5</text>
+  <text class="h" x="44.0" y="248.0">hot cache 끄기</text>
+  <text class="m" x="44.0" y="270.0">모델을 다시 올리고, 대화는 SSD에서 꺼냄</text>
+  <path fill="#707070" d="M366,243 H482.0 a4,4 0 0 1 4,4 V261 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="499.0" y="259.0">2.4GB</text>
+  <path class="grid" d="M20,282.0 H700"/>
+  <text class="h" x="20.0" y="306.0">6</text>
+  <text class="h" x="44.0" y="306.0">이 대화의 컨텍스트 비우기</text>
+  <text class="m" x="44.0" y="328.0">에이전트가 앞의 내용을 잃음</text>
+  <path fill="#707070" d="M366,301 H462.0 l11,11 l-11,11 H366 z"/>
+  <text class="b" x="479.0" y="317.0">2GB 이상</text>
+  <path class="grid" d="M20,340.0 H700"/>
+  <text class="h" x="20.0" y="364.0">7</text>
+  <text class="h" x="44.0" y="364.0">드래프터 빼기</text>
+  <text class="m" x="44.0" y="386.0">쓰는 속도가 느려질 수 있음</text>
+  <path fill="#707070" d="M366,359 H512.0 a4,4 0 0 1 4,4 V377 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="529.0" y="375.0">약 3GB</text>
+  <path class="grid" d="M20,398.0 H700"/>
+  <text class="h" x="20.0" y="422.0">8</text>
+  <text class="h" x="44.0" y="422.0">양자화를 oQ4e로 낮추기</text>
+  <text class="m" x="44.0" y="444.0">품질을 높이려던 선택을 포기함</text>
+  <path fill="#707070" d="M366,417 H487.0 a4,4 0 0 1 4,4 V435 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="504.0" y="433.0">2~3GB</text>
+</svg>

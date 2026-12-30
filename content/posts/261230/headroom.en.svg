@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 464" role="img" aria-labelledby="title desc">
+  <title id="title">Headroom gained by each step (GB) and what it costs</title>
+  <desc id="desc">Calculated from the rejected request. Unpinning the text-to-speech model about 3GB; closing other apps varies by app; raising the memory guard to aggressive about 5GB or more; turning off the hot cache 2.4GB; clearing the context of this conversation 2GB or more; removing the drafter about 3GB; dropping to oQ4e 2 to 3GB. Turning off the hot cache and clearing the context free the same hot cache, so their gains cannot be added together. The shortfall was 0.14GB.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="464" fill="#ffffff"/>
+  <text class="h" x="20.0" y="28.0">Shortfall</text>
+  <rect fill="#000000" x="366.0" y="11.0" width="7.0" height="22.0"/>
+  <text class="b" x="381.0" y="28.0">0.14GB</text>
+  <path d="M20,46 H700" stroke="#707070" stroke-width="1.2"/>
+  <text class="h" x="20.0" y="74.0">2</text>
+  <text class="h" x="44.0" y="74.0">Unpin the text-to-speech model</text>
+  <text class="m" x="44.0" y="96.0">Wait for it to load when used again</text>
+  <path fill="#707070" d="M366,69 H512.0 a4,4 0 0 1 4,4 V87 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="529.0" y="85.0">~3GB</text>
+  <path class="grid" d="M20,108.0 H700"/>
+  <text class="h" x="20.0" y="132.0">3</text>
+  <text class="h" x="44.0" y="132.0">Close other apps</text>
+  <text class="m" x="44.0" y="154.0">Those apps are unavailable</text>
+  <text class="m" x="366.0" y="143.0">Varies by app</text>
+  <path class="grid" d="M20,166.0 H700"/>
+  <text class="h" x="20.0" y="190.0">4</text>
+  <text class="h" x="44.0" y="190.0">Raise the memory guard tier</text>
+  <text class="m" x="44.0" y="212.0">Other apps may slow down</text>
+  <path fill="#707070" d="M366,185 H612.0 l11,11 l-11,11 H366 z"/>
+  <text class="b" x="629.0" y="201.0">5GB+</text>
+  <path class="grid" d="M20,224.0 H700"/>
+  <text class="h" x="20.0" y="248.0">5</text>
+  <text class="h" x="44.0" y="248.0">Turn off the hot cache</text>
+  <text class="m" x="44.0" y="270.0">Models reload; the chat comes from SSD</text>
+  <path fill="#707070" d="M366,243 H482.0 a4,4 0 0 1 4,4 V261 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="499.0" y="259.0">2.4GB</text>
+  <path class="grid" d="M20,282.0 H700"/>
+  <text class="h" x="20.0" y="306.0">6</text>
+  <text class="h" x="44.0" y="306.0">Clear this conversation</text>
+  <text class="m" x="44.0" y="328.0">The agent loses earlier context</text>
+  <path fill="#707070" d="M366,301 H462.0 l11,11 l-11,11 H366 z"/>
+  <text class="b" x="479.0" y="317.0">2GB+</text>
+  <path class="grid" d="M20,340.0 H700"/>
+  <text class="h" x="20.0" y="364.0">7</text>
+  <text class="h" x="44.0" y="364.0">Remove the drafter</text>
+  <text class="m" x="44.0" y="386.0">Generation may slow down</text>
+  <path fill="#707070" d="M366,359 H512.0 a4,4 0 0 1 4,4 V377 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="529.0" y="375.0">~3GB</text>
+  <path class="grid" d="M20,398.0 H700"/>
+  <text class="h" x="20.0" y="422.0">8</text>
+  <text class="h" x="44.0" y="422.0">Drop quantization to oQ4e</text>
+  <text class="m" x="44.0" y="444.0">Gives up the higher-quality level</text>
+  <path fill="#707070" d="M366,417 H487.0 a4,4 0 0 1 4,4 V435 a4,4 0 0 1 -4,4 H366 z"/>
+  <text class="b" x="504.0" y="433.0">2-3GB</text>
+</svg>

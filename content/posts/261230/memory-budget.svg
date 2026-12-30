@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title desc">
+  <title id="title">거절된 요청의 한도와 필요한 메모리(GB)</title>
+  <desc id="desc">위 막대는 64GB가 나뉜 모습이다. prefill 한도 29.87, 안전 여유 2.60, hot cache 2.60을 더하면 동적 한도 35.07이고, oMLX가 쓰지 못하는 몫 28.93까지 더하면 64다. 아래 막대는 필요한 메모리 30.01로, 모델 둘을 올린 오전 3시 40분의 28.6(그중 음성 합성 모델 약 3), 그 뒤 늘어난 1.2, 이번 요청의 몫 0.22다. 끝부분을 확대하면 한도 29.87을 0.14 넘는다.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="452" fill="#ffffff"/>
+  <text class="h" x="20.0" y="28.0">64GB 가운데 쓸 수 있는 한도</text>
+  <text class="m end" x="700.0" y="28.0">단위: GB</text>
+  <text class="mid" x="391.6" y="58.0">동적 한도 35.07</text>
+  <path class="lead" d="M391.6,64 V72"/>
+  <rect fill="#262626" x="20.0" y="74.0" width="315.4" height="32.0"/>
+  <rect fill="#707070" x="337.4" y="74.0" width="25.6" height="32.0"/>
+  <rect fill="#707070" x="365.0" y="74.0" width="25.6" height="32.0"/>
+  <rect fill="#e2e2e2" x="392.6" y="74.0" width="307.4" height="32.0"/>
+  <text class="b w mid" x="178.7" y="96.0">prefill 한도 29.87</text>
+  <text class="mid" x="546.3" y="96.0">oMLX가 쓰지 못하는 몫 28.93</text>
+  <path class="lead" d="M350.2,108 V117"/>
+  <text class="end" x="356.2" y="134.0">안전 여유 2.60</text>
+  <path class="lead" d="M377.8,108 V117"/>
+  <text x="373.8" y="134.0">hot cache 2.60</text>
+  <text class="h" x="20.0" y="188.0">이 요청에 필요한 메모리 30.01</text>
+  <text x="20.0" y="218.0">모델 둘 28.6(음성 합성 약 3 포함)</text>
+  <path class="lead" d="M20.6,232 V226 H321.3 V232"/>
+  <text x="325.2" y="218.0">모델을 올린 뒤 늘어난 1.2</text>
+  <path class="lead" d="M330.2,224 V232"/>
+  <path fill="#f4f4f4" d="M321.8,268 L340.9,268 L700,346 L20,346 z"/>
+  <rect fill="#262626" x="20.0" y="234.0" width="270.0" height="32.0"/>
+  <rect fill="#707070" x="292.0" y="234.0" width="29.9" height="32.0"/>
+  <rect fill="#c9c9c9" x="323.9" y="234.0" width="10.6" height="32.0"/>
+  <rect fill="#000000" x="336.5" y="234.0" width="2.3" height="32.0"/>
+  <text class="b w mid" x="156.0" y="256.0">Glimmer + 드래프터</text>
+  <text class="m" x="20.0" y="338.0">끝부분 확대</text>
+  <rect fill="#707070" x="20.0" y="346.0" width="73.6" height="40.0"/>
+  <rect fill="#c9c9c9" x="95.6" y="346.0" width="447.6" height="40.0"/>
+  <rect fill="#8f8f8f" x="545.1" y="346.0" width="29.2" height="40.0"/>
+  <text class="w mid" x="56.8" y="372.0">음성 합성</text>
+  <rect fill="#000000" x="576.3" y="346.0" width="51.9" height="40.0"/>
+  <text class="mid" x="320.3" y="372.0">모델을 올린 뒤 늘어난 1.2</text>
+  <text class="b w mid" x="601.8" y="372.0">0.14</text>
+  <text class="b" x="634.2" y="372.0">부족</text>
+  <path class="ref" d="M575.3,326 V396"/>
+  <text class="b mid" x="575.3" y="318.0">prefill 한도 29.87</text>
+  <path class="lead" d="M545.1,400 V407 H628.2 V400"/>
+  <text class="end" x="700.0" y="430.0">이번 요청의 몫 0.22</text>
+</svg>

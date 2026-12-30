@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 518" role="img" aria-labelledby="title desc">
+  <title id="title">대화가 오가는 길과 메모리를 나눠 쓰는 것들</title>
+  <desc id="desc">노트북의 Pi가 요청마다 대화 전체를 Mac Studio의 oMLX API로 보내고 답을 받는다. oMLX는 Mac Studio의 메모리 64GB 안에서 macOS와 다른 앱과 자리를 나눠 쓰고, 메모리 가드가 정한 한도까지만 쓴다. oMLX 안에는 고정된 Glimmer와 드래프터, 고정된 음성 합성 모델, 읽은 대화를 담는 hot cache가 있다. hot cache에서 넘친 캐시는 SSD로 간다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#262626"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="518" fill="#ffffff"/>
+  <rect class="box" x="52.0" y="16.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="44.0">Pi</text>
+  <text class="m mid" x="165.0" y="67.0">노트북의 코딩 에이전트</text>
+  <text class="m" x="178.0" y="108.0">oMLX API로 요청마다 대화 전체를 보냄</text>
+  <rect class="box" x="20.0" y="124.0" width="680.0" height="270.0" rx="10"/>
+  <text class="b end" x="684.0" y="150.0">Mac Studio 메모리 64GB</text>
+  <rect class="group" x="36.0" y="164.0" width="456.0" height="214.0" rx="10"/>
+  <text class="b end" x="476.0" y="190.0">oMLX: 메모리 가드의 한도까지</text>
+  <path class="edge" d="M165,86 V200" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect class="main" x="52.0" y="204.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="232.0">Glimmer + 드래프터</text>
+  <text class="m mid" x="165.0" y="255.0">답을 쓰는 모델 · 고정</text>
+  <rect class="tool" x="52.0" y="296.0" width="226.0" height="66.0" rx="8"/>
+  <text class="h mid" x="165.0" y="324.0">음성 합성 모델</text>
+  <text class="m mid" x="165.0" y="347.0">이 대화와 무관 · 고정</text>
+  <rect class="tool" x="330.0" y="204.0" width="146.0" height="66.0" rx="8"/>
+  <text class="h mid" x="403.0" y="232.0">hot cache</text>
+  <text class="m mid" x="403.0" y="255.0">읽은 대화</text>
+  <path class="edge" d="M282,237 H326" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect class="tool" x="508.0" y="204.0" width="176.0" height="158.0" rx="8"/>
+  <text class="h mid" x="596.0" y="264.0">macOS와 다른 앱</text>
+  <text class="m mid" x="596.0" y="290.0">많이 쓸수록</text>
+  <text class="m mid" x="596.0" y="312.0">oMLX 한도가 내려감</text>
+  <path class="edge" d="M403,274 V432" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="m" x="416.0" y="418.0">넘친 캐시</text>
+  <rect class="box" x="330.0" y="436.0" width="146.0" height="66.0" rx="8"/>
+  <text class="h mid" x="403.0" y="464.0">SSD 캐시</text>
+  <text class="m mid" x="403.0" y="487.0">메모리 밖</text>
+</svg>

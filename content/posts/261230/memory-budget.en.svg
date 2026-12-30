@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title desc">
+  <title id="title">Limit and required memory of the rejected request (GB)</title>
+  <desc id="desc">The top bar splits 64GB. The prefill limit 29.87, safety margin 2.60 and hot cache 2.60 add up to the dynamic limit 35.07; the remaining 28.93 of the 64 is not available to oMLX. The bottom bar is the required 30.01: 28.6 at 3:40 a.m. with two models loaded (about 3 of it the text-to-speech (TTS) model), 1.2 added after that, and 0.22 for this request. The enlarged end shows it exceeding the 29.87 limit by 0.14.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="452" fill="#ffffff"/>
+  <text class="h" x="20.0" y="28.0">What oMLX can use out of 64GB</text>
+  <text class="m end" x="700.0" y="28.0">Unit: GB</text>
+  <text class="mid" x="391.6" y="58.0">Dynamic limit 35.07</text>
+  <path class="lead" d="M391.6,64 V72"/>
+  <rect fill="#262626" x="20.0" y="74.0" width="315.4" height="32.0"/>
+  <rect fill="#707070" x="337.4" y="74.0" width="25.6" height="32.0"/>
+  <rect fill="#707070" x="365.0" y="74.0" width="25.6" height="32.0"/>
+  <rect fill="#e2e2e2" x="392.6" y="74.0" width="307.4" height="32.0"/>
+  <text class="b w mid" x="178.7" y="96.0">Prefill limit 29.87</text>
+  <text class="mid" x="546.3" y="96.0">Not available to oMLX 28.93</text>
+  <path class="lead" d="M350.2,108 V117"/>
+  <text class="end" x="356.2" y="134.0">Safety margin 2.60</text>
+  <path class="lead" d="M377.8,108 V117"/>
+  <text x="373.8" y="134.0">Hot cache 2.60</text>
+  <text class="h" x="20.0" y="188.0">Memory this request needs: 30.01</text>
+  <text x="20.0" y="218.0">Two models 28.6 (TTS ~3)</text>
+  <path class="lead" d="M20.6,232 V226 H321.3 V232"/>
+  <text x="325.2" y="218.0">Added after loading: 1.2</text>
+  <path class="lead" d="M330.2,224 V232"/>
+  <path fill="#f4f4f4" d="M321.8,268 L340.9,268 L700,346 L20,346 z"/>
+  <rect fill="#262626" x="20.0" y="234.0" width="270.0" height="32.0"/>
+  <rect fill="#707070" x="292.0" y="234.0" width="29.9" height="32.0"/>
+  <rect fill="#c9c9c9" x="323.9" y="234.0" width="10.6" height="32.0"/>
+  <rect fill="#000000" x="336.5" y="234.0" width="2.3" height="32.0"/>
+  <text class="b w mid" x="156.0" y="256.0">Glimmer + drafter</text>
+  <text class="m" x="20.0" y="338.0">Enlarged end</text>
+  <rect fill="#707070" x="20.0" y="346.0" width="73.6" height="40.0"/>
+  <rect fill="#c9c9c9" x="95.6" y="346.0" width="447.6" height="40.0"/>
+  <rect fill="#8f8f8f" x="545.1" y="346.0" width="29.2" height="40.0"/>
+  <text class="w mid" x="56.8" y="372.0">TTS</text>
+  <rect fill="#000000" x="576.3" y="346.0" width="51.9" height="40.0"/>
+  <text class="mid" x="320.3" y="372.0">Added after loading: 1.2</text>
+  <text class="b w mid" x="601.8" y="372.0">0.14</text>
+  <text class="b" x="634.2" y="372.0">over</text>
+  <path class="ref" d="M575.3,326 V396"/>
+  <text class="b mid" x="575.3" y="318.0">Prefill limit 29.87</text>
+  <path class="lead" d="M545.1,400 V407 H628.2 V400"/>
+  <text class="end" x="700.0" y="430.0">This request 0.22</text>
+</svg>

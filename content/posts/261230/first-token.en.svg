@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt length and time to first token</title>
+  <desc id="desc">Without cache, time grows in proportion to length: 6.5s for about 1,130 tokens, 105.7s for 16,500 and 218.4s for 32,870. The first request of the rejected conversation, 135s for 20,786 tokens, sits on the same line. The next 16 requests of that conversation, 21,741 to 46,530 tokens long, took 2 to 57 seconds because the earlier part came from cache. The longest, 57s, had 7,703 tokens of tool output added at once.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 400; fill: #262626; }
+      .b { font-weight: 700; }
+      .h { font-size: 18px; font-weight: 700; }
+      .m { fill: #707070; }
+      .w { fill: #ffffff; }
+      .mid { text-anchor: middle; }
+      .end { text-anchor: end; }
+      .lead { stroke: #707070; stroke-width: 1.2; fill: none; }
+      .grid { stroke: #e2e2e2; stroke-width: 1; }
+      .ref { stroke: #262626; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+      .box { fill: #ffffff; stroke: #707070; stroke-width: 1.2; }
+      .tool { fill: #f4f4f4; stroke: #707070; stroke-width: 1.2; }
+      .main { fill: #ffffff; stroke: #000000; stroke-width: 2.8; }
+      .group { fill: none; stroke: #707070; stroke-width: 1.2; stroke-dasharray: 6 4; }
+      .edge { fill: none; stroke: #262626; stroke-width: 1.6; }
+    </style>
+  </defs>
+  <rect width="720" height="452" fill="#ffffff"/>
+  <circle cx="28" cy="22" r="6" fill="#000000"/>
+  <text x="42.0" y="28.0">Read without cache</text>
+  <circle cx="236" cy="22" r="6" fill="#8f8f8f"/>
+  <text x="250.0" y="28.0">Earlier conversation from cache</text>
+  <path class="grid" d="M62,390.0 H680"/>
+  <text class="m end" x="54.0" y="395.0">0s</text>
+  <path class="grid" d="M62,312.5 H680"/>
+  <text class="m end" x="54.0" y="317.5">60s</text>
+  <path class="grid" d="M62,235.0 H680"/>
+  <text class="m end" x="54.0" y="240.0">120s</text>
+  <path class="grid" d="M62,157.5 H680"/>
+  <text class="m end" x="54.0" y="162.5">180s</text>
+  <path class="grid" d="M62,80.0 H680"/>
+  <text class="m end" x="54.0" y="85.0">240s</text>
+  <text class="m mid" x="62.0" y="414.0">0</text>
+  <text class="m mid" x="185.6" y="414.0">10,000</text>
+  <text class="m mid" x="309.2" y="414.0">20,000</text>
+  <text class="m mid" x="432.8" y="414.0">30,000</text>
+  <text class="m mid" x="556.4" y="414.0">40,000</text>
+  <text class="m mid" x="680.0" y="414.0">50,000</text>
+  <text class="m end" x="706.0" y="440.0">Prompt length (tokens)</text>
+  <path fill="none" stroke="#000000" stroke-width="2" d="M64.2,389.5 L76.0,381.6 L265.9,253.5 L468.3,107.9"/>
+  <circle cx="64.2" cy="389.5" r="6" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="76.0" cy="381.6" r="6" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="265.9" cy="253.5" r="6" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="468.3" cy="107.9" r="6" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="318.9" cy="215.2" r="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="330.7" cy="380.2" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="337.2" cy="384.5" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="349.8" cy="379.3" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="355.4" cy="385.1" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="406.6" cy="351.2" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="409.3" cy="387.2" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="504.5" cy="316.9" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="527.7" cy="369.3" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="532.7" cy="384.9" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="548.8" cy="375.8" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="552.0" cy="386.6" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="596.2" cy="353.1" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="603.3" cy="382.8" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="623.4" cy="368.7" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="629.6" cy="382.8" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="637.1" cy="383.3" r="6" fill="#8f8f8f" stroke="#ffffff" stroke-width="2"/>
+  <text class="b end" x="253.9" y="247.5">105.7s</text>
+  <text class="end" x="306.9" y="209.2">First request before dawn, 135s</text>
+  <text class="b end" x="456.3" y="109.9">218.4s</text>
+  <text class="b mid" x="504.5" y="284.9">57s</text>
+  <text class="m mid" x="504.5" y="303.9">7,703 tokens of tool output added</text>
+  <text class="b" x="648.1" y="388.3">5s</text>
+</svg>

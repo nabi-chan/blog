@@ -90,3 +90,24 @@ terms:
     en:
       name: Forced alignment
       definition: Matching an existing transcript against its audio to find when each word in the text was spoken.
+  - key: kv-cache
+    ko:
+      name: KV 캐시
+      definition: 언어 모델이 앞서 읽은 토큰의 중간 계산값(키와 값)을 모아 둔 메모리입니다. 다음 토큰을 만들 때 앞부분을 다시 계산하지 않게 해 주고, 대화가 길수록 커집니다.
+    en:
+      name: KV cache
+      definition: Memory that holds the intermediate keys and values of tokens a language model has already read, so it does not recompute them for each new token. It grows with the conversation.
+  - key: prefill
+    ko:
+      name: prefill
+      definition: 언어 모델이 답을 쓰기 전에 받은 프롬프트를 처음부터 끝까지 읽어 KV 캐시를 채우는 단계입니다. 첫 토큰이 나오기까지의 시간은 대부분 이 단계에서 걸립니다.
+    en:
+      name: Prefill
+      definition: The step where a language model reads the whole prompt and fills its KV cache before writing an answer. Most of the time to the first token is spent here.
+  - key: speculative-decoding
+    ko:
+      name: 추측 디코딩
+      definition: 작은 모델이 다음 토큰 여러 개를 미리 써 두면, 큰 모델이 한 번에 검사해 맞는 만큼 받아들이는 생성 방법입니다. 큰 모델이 받아들인 토큰만 남기므로 결과는 큰 모델이 정하고, 속도를 높이려고 씁니다.
+    en:
+      name: Speculative decoding
+      definition: A generation method where a small model drafts several next tokens and the large model checks them in one pass, keeping the ones that match. Only tokens the large model accepts are kept, so it still decides the output; the aim is speed.
